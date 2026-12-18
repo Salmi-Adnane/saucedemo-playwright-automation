@@ -1,23 +1,20 @@
-
 # SauceDemo – Playwright Automation Testing
 
 ## Project Overview
 
-This project demonstrates practical skills in **Web UI Automation Testing** using Playwright and JavaScript.
+This project demonstrates practical skills in **Web UI Automation Testing** using Playwright and JavaScript on the SauceDemo demo e-commerce application.
 
-The objective is to automate and validate the main functionalities of the SauceDemo web application through positive and negative test scenarios.
+The objective is to automate functional test scenarios, validate application behavior, verify user interactions, and document test execution results.
 
-**Application Under Test:** https://www.saucedemo.com/
+## Tools & Technologies
 
-## Technologies & Tools
-
-- Playwright
+- Playwright Test
 - JavaScript
 - Node.js
 - Chromium
-- Visual Studio Code
 - Git & GitHub
 - GitHub Actions
+- Visual Studio Code
 
 ## Project Structure
 
@@ -27,15 +24,18 @@ SauceDemo_Playwright_Automation/
 ├── tests/
 │   ├── example.spec.js
 │   ├── login.spec.js
-│   └── products.spec.js
+│   ├── products.spec.js
+│   └── cart.spec.js
 │
 ├── Test-Cases/
 │   ├── Login_Test_Cases.md
-│   └── Products_Test_Cases.md
+│   ├── Products_Test_Cases.md
+│   └── Shopping_Cart_Test_Cases.md
 │
 ├── Test-Execution/
 │   ├── Login_Execution_Report.md
-│   └── Products_Execution_Report.md
+│   ├── Products_Execution_Report.md
+│   └── Shopping_Cart_Execution_Report.md
 │
 ├── .github/
 │   └── workflows/
@@ -43,87 +43,72 @@ SauceDemo_Playwright_Automation/
 │
 ├── playwright.config.js
 ├── package.json
+├── package-lock.json
 ├── .gitignore
 └── README.md
 ```
 
-## Automated Test Coverage
+## Test Coverage
 
 ### 1. Login Module
 
-The Login module includes 10 automated test cases:
+- 10 automated test cases
+- Valid and invalid login scenarios
+- Locked-out user validation
+- Empty fields validation
+- Case sensitivity validation
 
-1. Valid Login
-2. Locked Out User
-3. Invalid Username
-4. Invalid Password
-5. Invalid Username and Password
-6. Empty Username
-7. Empty Password
-8. Empty Username and Password
-9. Uppercase Username
-10. Uppercase Password
-
-**Execution Results:**
-
-| Metric | Result |
-|---|---:|
-| Total Test Cases | 10 |
-| Passed | 10 |
-| Failed | 0 |
-| Pass Rate | 100% |
+**Execution Result:** 10 Passed / 10 – 100%
 
 ### 2. Products Module
 
-The Products module includes 10 automated test cases:
+- 10 automated test cases
+- Products page validation
+- Products count verification
+- Sorting by product name
+- Sorting by price
+- Add and remove products
+- Product details validation
 
-1. Verify Products Page
-2. Verify Products Count
-3. Sort Products by Name A to Z
-4. Sort Products by Name Z to A
-5. Sort Products by Price Low to High
-6. Sort Products by Price High to Low
-7. Add Product to Cart
-8. Remove Product from Cart
-9. Add Two Products to Cart
-10. Open Product Details
+**Execution Result:** 10 Passed / 10 – 100%
 
-**Execution Results:**
+### 3. Shopping Cart Module
+
+- 10 automated test cases
+- Shopping cart page validation
+- Product name, quantity, and price verification
+- Remove products from cart
+- Continue Shopping navigation
+- Cart badge validation
+- Multiple products validation
+- Checkout button visibility
+
+**Execution Result:** 10 Passed / 10 – 100%
+
+### 4. Playwright Example Tests
+
+- 2 additional Playwright example tests.
+
+**Execution Result:** 2 Passed / 2 – 100%
+
+## Overall Test Execution Summary
 
 | Metric | Result |
 |---|---:|
-| Total Test Cases | 10 |
-| Passed | 10 |
+| Total Test Cases | 32 |
+| Passed | 32 |
 | Failed | 0 |
 | Pass Rate | 100% |
+| Browser | Chromium |
+| Workers | 1 |
+| Execution Time | 32 seconds |
 
-## Overall Test Execution Results
+## How to Run Tests
 
-| Metric | Result |
-|---|---:|
-| Total Test Cases | 20 |
-| Passed | 20 |
-| Failed | 0 |
-| Overall Pass Rate | 100% |
-
-## How to Run the Tests
-
-Install dependencies:
+Install project dependencies:
 
 ```bash
 npm install
-```
-
-Run Login tests:
-
-```bash
-npx playwright test tests/login.spec.js --project=chromium
-```
-
-Run Products tests:
-
-```bash
-npx playwright test tests/products.spec.js --project=chromium --workers=1
 ```
 
 Run all tests:
@@ -132,30 +117,41 @@ Run all tests:
 npx playwright test --project=chromium --workers=1
 ```
 
-Open the HTML report:
+Run Login tests:
+
+```bash
+npx playwright test tests/login.spec.js --project=chromium --workers=1
+```
+
+Run Products tests:
+
+```bash
+npx playwright test tests/products.spec.js --project=chromium --workers=1
+```
+
+Run Shopping Cart tests:
+
+```bash
+npx playwright test tests/cart.spec.js --project=chromium --workers=1
+```
+
+Generate and display the HTML report:
 
 ```bash
 npx playwright show-report
 ```
 
-## Test Documentation
+## Test Execution Report
 
-### Login Module
-- [Login Test Cases](Test-Cases/Login_Test_Cases.md)
-- [Login Execution Report](Test-Execution/Login_Execution_Report.md)
+All 32 automated tests passed successfully in Chromium.
 
-### Products Module
-- [Products Test Cases](Test-Cases/Products_Test_Cases.md)
-- [Products Execution Report](Test-Execution/Products_Execution_Report.md)
+- 32 Passed
+- 0 Failed
+- 100% Pass Rate
 
 ## Author
 
 **Adnane Salmi**
 
-GitHub: https://github.com/Salmi-Adnane
-
-LinkedIn: https://www.linkedin.com/in/salmi-adnane/
-
----
-
-This project is part of my practical journey in Software Testing, Functional QA, and Test Automation using Playwright and JavaScript.
+- GitHub: https://github.com/Salmi-Adnane
+- LinkedIn: https://www.linkedin.com/in/salmi-adnane/
