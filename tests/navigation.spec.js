@@ -1,96 +1,98 @@
 
 const { test, expect } = require('@playwright/test');
 
-const BASE_URL = 'https://www.saucedemo.com/';
-const USERNAME = 'standard_user';
-const PASSWORD = 'secret_sauce';
+const LoginPage = require('../pages/LoginPage');
+const ProductsPage = require('../pages/ProductsPage');
+const NavigationPage = require('../pages/NavigationPage');
 
-async function login(page) {
-  await page.goto(BASE_URL);
-  await page.locator('[data-test="username"]').fill(USERNAME);
-  await page.locator('[data-test="password"]').fill(PASSWORD);
-  await page.locator('[data-test="login-button"]').click();
-  await expect(page).toHaveURL(/inventory.html/);
-}
+test.describe('Navigation Tests - Page Object Model', () => {
+  let loginPage;
+  let productsPage;
+  let navigationPage;
 
-test('TC_NAV_001 - Verify Menu Button Visibility', async ({ page }) => {
-  await login(page);
-  await expect(page.locator('#react-burger-menu-btn')).toBeVisible();
-});
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    productsPage = new ProductsPage(page);
+    navigationPage = new NavigationPage(page);
 
-test('TC_NAV_002 - Verify Opening Side Menu', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
-  await expect(page.locator('[data-test="logout-sidebar-link"]')).toBeVisible();
-});
+    await loginPage.navigate();
+    await loginPage.login('standard_user', 'secret_sauce');
+  });
 
-test('TC_NAV_003 - Verify Closing Side Menu', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('#react-burger-cross-btn').click();
-  await expect(page.locator('[data-test="logout-sidebar-link"]')).toBeHidden();
-});
+  test('TC_NAV_001 - Verify Menu Button Visibility', async () => {
+    await expect(navigationPage.menuButton).toBeVisible();
+  });
 
-test('TC_NAV_004 - Verify All Items Navigation', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('[data-test="inventory-sidebar-link"]').click();
-  await expect(page).toHaveURL(/inventory.html/);
-  await expect(page.locator('.title')).toHaveText('Products');
-});
+  test('TC_NAV_002 - Verify Opening Side Menu', async () => {
+    await navigationPage.openMenu();
+    await expect(navigationPage.logoutLink).toBeVisible();
+  });
 
-test('TC_NAV_005 - Verify About Link Destination', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
-  const aboutLink = page.locator('[data-test="about-sidebar-link"]');
-  await expect(aboutLink).toBeVisible();
-  await expect(aboutLink).toHaveAttribute('href', /saucelabs\.com/);
-});
+  test('TC_NAV_003 - Verify Closing Side Menu', async () => {
+    await navigationPage.openMenu();
+    await navigationPage.closeMenu();
+    await expect(navigationPage.logoutLink).toBeHidden();
+  });
 
-test('TC_NAV_006 - Verify Logout Navigation', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('[data-test="logout-sidebar-link"]').click();
-  await expect(page).toHaveURL(BASE_URL);
-  await expect(page.locator('[data-test="login-button"]')).toBeVisible();
-});
+  test('TC_NAV_004 - Verify All Items Navigation', async ({ page }) => {
+    await navigationPage.openMenu();
+    await navigationPage.goToAllItems();
 
-test('TC_NAV_007 - Verify Reset App State Clears Cart Badge', async ({ page }) => {
-  await login(page);
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
+    await expect(page).toHaveURL(/inventory.html/);
+    await expect(navigationPage.productsPageTitle).toHaveText('Products');
+  });
 
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('[data-test="reset-sidebar-link"]').click();
+  test('TC_NAV_005 - Verify About Link Destination', async () => {
+    await navigationPage.openMenu();
 
-  await expect(page.locator('.shopping_cart_badge')).toBeHidden();
-});
+    await expect(navigationPage.aboutLink).toBeVisible();
+    await expect(navigationPage.aboutLink)
+      .toHaveAttribute('href', /saucelabs\.com/);
+  });
 
-test('TC_NAV_008 - Verify Menu Reopens After Closing', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('#react-burger-cross-btn').click();
-  await page.locator('#react-burger-menu-btn').click();
+  test('TC_NAV_006 - Verify Logout Navigation', async ({ page }) => {
+    await navigationPage.openMenu();
+    await navigationPage.logout();
 
-  await expect(page.locator('[data-test="logout-sidebar-link"]')).toBeVisible();
-});
+    await expect(page).toHaveURL('https://www.saucedemo.com/');
+    await expect(navigationPage.loginButton).toBeVisible();
+  });
 
-test('TC_NAV_009 - Verify Logout After Adding Product', async ({ page }) => {
-  await login(page);
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('#react-burger-menu-btn').click();
-  await page.locator('[data-test="logout-sidebar-link"]').click();
+  test('TC_NAV_007 - Verify Reset App State Clears Cart Badge', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
 
-  await expect(page.locator('[data-test="login-button"]')).toBeVisible();
-  await expect(page).toHaveURL(BASE_URL);
-});
+    await expect(productsPage.cartBadge).toHaveText('1');
 
-test('TC_NAV_010 - Verify Navigation Menu Links Visibility', async ({ page }) => {
-  await login(page);
-  await page.locator('#react-burger-menu-btn').click();
+    await navigationPage.openMenu();
+    await navigationPage.resetAppState();
 
-  await expect(page.locator('[data-test="inventory-sidebar-link"]')).toBeVisible();
-  await expect(page.locator('[data-test="about-sidebar-link"]')).toBeVisible();
-  await expect(page.locator('[data-test="logout-sidebar-link"]')).toBeVisible();
-  await expect(page.locator('[data-test="reset-sidebar-link"]')).toBeVisible();
+    await expect(productsPage.cartBadge).toBeHidden();
+  });
+
+  test('TC_NAV_008 - Verify Menu Reopens After Closing', async () => {
+    await navigationPage.openMenu();
+    await navigationPage.closeMenu();
+    await navigationPage.openMenu();
+
+    await expect(navigationPage.logoutLink).toBeVisible();
+  });
+
+  test('TC_NAV_009 - Verify Logout After Adding Product', async ({ page }) => {
+    await productsPage.addProduct('sauce-labs-backpack');
+
+    await navigationPage.openMenu();
+    await navigationPage.logout();
+
+    await expect(navigationPage.loginButton).toBeVisible();
+    await expect(page).toHaveURL('https://www.saucedemo.com/');
+  });
+
+  test('TC_NAV_010 - Verify Navigation Menu Links Visibility', async () => {
+    await navigationPage.openMenu();
+
+    await expect(navigationPage.allItemsLink).toBeVisible();
+    await expect(navigationPage.aboutLink).toBeVisible();
+    await expect(navigationPage.logoutLink).toBeVisible();
+    await expect(navigationPage.resetAppStateLink).toBeVisible();
+  });
 });

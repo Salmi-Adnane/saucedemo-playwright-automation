@@ -1,232 +1,115 @@
+
 const { test, expect } = require('@playwright/test');
 
-test('TC_CHECKOUT_001 - Verify Checkout Information Page', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+const LoginPage = require('../pages/LoginPage');
+const ProductsPage = require('../pages/ProductsPage');
+const CartPage = require('../pages/CartPage');
+const CheckoutPage = require('../pages/CheckoutPage');
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+test.describe('Checkout Tests - Page Object Model', () => {
+  let loginPage;
+  let productsPage;
+  let cartPage;
+  let checkoutPage;
 
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    productsPage = new ProductsPage(page);
+    cartPage = new CartPage(page);
+    checkoutPage = new CheckoutPage(page);
 
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
+    await loginPage.navigate();
+    await loginPage.login('standard_user', 'secret_sauce');
 
-  // Click Checkout
-  await page.locator('[data-test="checkout"]').click();
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
+    await cartPage.proceedToCheckout();
+  });
 
-  // Verify Checkout Information page
-  await expect(page).toHaveURL(/checkout-step-one.html/);
-  await expect(page.locator('.title')).toHaveText('Checkout: Your Information');
-});
-test('TC_CHECKOUT_002 - Verify First Name Validation', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_CHECKOUT_001 - Verify Checkout Information Page', async ({ page }) => {
+    await expect(page).toHaveURL(/checkout-step-one.html/);
+    await expect(checkoutPage.pageTitle)
+      .toHaveText('Checkout: Your Information');
+  });
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_CHECKOUT_002 - Verify First Name Validation', async () => {
+    await checkoutPage.fillCustomerInformation('', 'Salmi', '90000');
+    await checkoutPage.continueButton.click();
 
-  // Add product and open cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
+    await expect(checkoutPage.errorMessage)
+      .toContainText('First Name is required');
+  });
 
-  // Open Checkout
-  await page.locator('[data-test="checkout"]').click();
+  test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
+    await checkoutPage.fillCustomerInformation('Adnane', '', '90000');
+    await checkoutPage.continueButton.click();
 
-  // Leave First Name empty
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
+    await expect(checkoutPage.errorMessage)
+      .toContainText('Last Name is required');
+  });
 
-  // Continue
-  await page.locator('[data-test="continue"]').click();
+  test('TC_CHECKOUT_004 - Verify Postal Code Validation', async () => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '');
+    await checkoutPage.continueButton.click();
 
-  // Verify validation error
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('First Name is required');
-});
-test('TC_CHECKOUT_003 - Verify Last Name Validation', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    await expect(checkoutPage.errorMessage)
+      .toContainText('Postal Code is required');
+  });
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_CHECKOUT_005 - Verify Checkout Overview Page', async ({ page }) => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-  // Add product and open cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
+    await expect(page).toHaveURL(/checkout-step-two.html/);
+    await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview');
+  });
 
-  // Open Checkout
-  await page.locator('[data-test="checkout"]').click();
+  test('TC_CHECKOUT_006 - Verify Product Details in Overview', async () => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-  // Leave Last Name empty
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="postalCode"]').fill('90000');
+    await expect(checkoutPage.page.locator('.cart_item .inventory_item_name'))
+      .toHaveText('Sauce Labs Backpack');
 
-  // Continue
-  await page.locator('[data-test="continue"]').click();
+    await expect(checkoutPage.page.locator('.cart_item .cart_quantity'))
+      .toHaveText('1');
 
-  // Verify validation error
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Last Name is required');
-});
-test('TC_CHECKOUT_004 - Verify Postal Code Validation', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    await expect(checkoutPage.page.locator('.cart_item .inventory_item_price'))
+      .toHaveText('$29.99');
+  });
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_CHECKOUT_007 - Verify Item Total Calculation', async () => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-  // Add product and open cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
+    expect(await checkoutPage.getItemTotal()).toBe('Item total: $29.99');
+  });
 
-  // Open Checkout
-  await page.locator('[data-test="checkout"]').click();
+  test('TC_CHECKOUT_008 - Verify Cancel Checkout Navigation', async ({ page }) => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-  // Leave Postal Code empty
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
+    await checkoutPage.cancelCheckout();
 
-  // Continue
-  await page.locator('[data-test="continue"]').click();
+    await expect(page).toHaveURL(/inventory.html/);
+    await expect(page.locator('.title')).toHaveText('Products');
+  });
 
-  // Verify validation error
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Postal Code is required');
-});
+  test('TC_CHECKOUT_009 - Verify Finish Button Visibility', async () => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-// TC_CHECKOUT_005 - Verify Checkout Overview Page
-test('TC_CHECKOUT_005 - Verify Checkout Overview Page', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    await expect(checkoutPage.finishButton).toBeVisible();
+  });
 
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_CHECKOUT_010 - Verify Order Completion', async ({ page }) => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('[data-test="checkout"]').click();
+    await checkoutPage.finishOrder();
 
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
-  await page.locator('[data-test="continue"]').click();
-
-  await expect(page).toHaveURL(/checkout-step-two.html/);
-  await expect(page.locator('.title')).toHaveText('Checkout: Overview');
-});
-
-// TC_CHECKOUT_006 - Verify Product Details in Overview
-test('TC_CHECKOUT_006 - Verify Product Details in Overview', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('[data-test="checkout"]').click();
-
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
-  await page.locator('[data-test="continue"]').click();
-
-  await expect(page.locator('.cart_item .inventory_item_name'))
-    .toHaveText('Sauce Labs Backpack');
-  await expect(page.locator('.cart_item .cart_quantity')).toHaveText('1');
-  await expect(page.locator('.cart_item .inventory_item_price')).toHaveText('$29.99');
-});
-
-// TC_CHECKOUT_007 - Verify Item Total Calculation
-test('TC_CHECKOUT_007 - Verify Item Total Calculation', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('[data-test="checkout"]').click();
-
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
-  await page.locator('[data-test="continue"]').click();
-
-  await expect(page.locator('.summary_subtotal_label')).toHaveText('Item total: $29.99');
-});
-
-// TC_CHECKOUT_008 - Verify Cancel Checkout Navigation
-test('TC_CHECKOUT_008 - Verify Cancel Checkout Navigation', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('[data-test="checkout"]').click();
-
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
-  await page.locator('[data-test="continue"]').click();
-
-  await page.locator('[data-test="cancel"]').click();
-
-  await expect(page).toHaveURL(/inventory.html/);
-  await expect(page.locator('.title')).toHaveText('Products');
-});
-
-// TC_CHECKOUT_009 - Verify Finish Button Visibility
-test('TC_CHECKOUT_009 - Verify Finish Button Visibility', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('[data-test="checkout"]').click();
-
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
-  await page.locator('[data-test="continue"]').click();
-
-  await expect(page.locator('[data-test="finish"]')).toBeVisible();
-});
-
-// TC_CHECKOUT_010 - Verify Order Completion
-test('TC_CHECKOUT_010 - Verify Order Completion', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('.shopping_cart_link').click();
-  await page.locator('[data-test="checkout"]').click();
-
-  await page.locator('[data-test="firstName"]').fill('Adnane');
-  await page.locator('[data-test="lastName"]').fill('Salmi');
-  await page.locator('[data-test="postalCode"]').fill('90000');
-  await page.locator('[data-test="continue"]').click();
-
-  await page.locator('[data-test="finish"]').click();
-
-  await expect(page).toHaveURL(/checkout-complete.html/);
-  await expect(page.locator('.complete-header'))
-    .toHaveText('Thank you for your order!');
+    await expect(page).toHaveURL(/checkout-complete.html/);
+    expect(await checkoutPage.getCompletionMessage())
+      .toBe('Thank you for your order!');
+  });
 });

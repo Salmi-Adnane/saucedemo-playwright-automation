@@ -30,6 +30,7 @@ class CheckoutPage {
   // Continue to Overview
   async continueToOverview() {
     await this.continueButton.click();
+    await this.pageTitle.waitFor({ state: 'visible' });
   }
 
   // Cancel Checkout
@@ -40,20 +41,24 @@ class CheckoutPage {
   // Finish Order
   async finishOrder() {
     await this.finishButton.click();
+    await this.completeHeader.waitFor({ state: 'visible' });
   }
 
   // Get Error Message
   async getErrorMessage() {
+    await this.errorMessage.waitFor({ state: 'visible' });
     return await this.errorMessage.textContent();
   }
 
   // Get Item Total
   async getItemTotal() {
+    await this.itemTotal.waitFor({ state: 'visible' });
     return await this.itemTotal.textContent();
   }
 
   // Get Completion Message
   async getCompletionMessage() {
+    await this.completeHeader.waitFor({ state: 'visible' });
     return await this.completeHeader.textContent();
   }
 }

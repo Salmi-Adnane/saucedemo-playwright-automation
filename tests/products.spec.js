@@ -1,176 +1,110 @@
 
 const { test, expect } = require('@playwright/test');
+const LoginPage = require('../pages/LoginPage');
+const ProductsPage = require('../pages/ProductsPage');
 
-test('TC_PRODUCTS_001 - Verify Products Page', async ({ page }) => {
-  // Open SauceDemo
-  await page.goto('https://www.saucedemo.com/');
+test.describe('Products Tests - Page Object Model', () => {
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  let loginPage;
+  let productsPage;
 
-  // Verify Products page
-  await expect(page).toHaveURL(/inventory.html/);
-  await expect(page.locator('.title')).toHaveText('Products');
-});
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    productsPage = new ProductsPage(page);
 
-test('TC_PRODUCTS_002 - Verify Products Count', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    await loginPage.navigate();
+    await loginPage.login('standard_user', 'secret_sauce');
+  });
 
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_PRODUCTS_001 - Verify Products Page', async () => {
+    expect(await productsPage.isProductsPageDisplayed()).toBe(true);
+  });
 
-  // Verify that 6 products are displayed
-  await expect(page.locator('.inventory_item')).toHaveCount(6);
-});
+  test('TC_PRODUCTS_002 - Verify Products Count', async () => {
+    expect(await productsPage.getProductsCount()).toBe(6);
+  });
 
-test('TC_PRODUCTS_003 - Sort Products by Name A to Z', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_PRODUCTS_003 - Sort Products by Name A to Z', async () => {
+    await productsPage.sortProducts('az');
 
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    const productNames = await productsPage.getProductNames();
+    const sortedNames = [...productNames].sort((a, b) => a.localeCompare(b));
 
-  // Select Name A to Z sorting
-  await page.locator('[data-test="product-sort-container"]').selectOption('az');
+    expect(productNames).toEqual(sortedNames);
+  });
 
-  // Get product names
-  const productNames = await page.locator('.inventory_item_name').allTextContents();
+  test('TC_PRODUCTS_004 - Sort Products by Name Z to A', async () => {
+    await productsPage.sortProducts('za');
 
-  // Verify alphabetical order
-  const sortedNames = [...productNames].sort((a, b) => a.localeCompare(b));
+    const productNames = await productsPage.getProductNames();
+    const sortedNames = [...productNames].sort((a, b) => b.localeCompare(a));
 
-  expect(productNames).toEqual(sortedNames);
-});
+    expect(productNames).toEqual(sortedNames);
+  });
 
-test('TC_PRODUCTS_004 - Sort Products by Name Z to A', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_PRODUCTS_005 - Sort Products by Price Low to High', async () => {
+    await productsPage.sortProducts('lohi');
 
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    const priceTexts = await productsPage.getProductPrices();
+    const prices = priceTexts.map(price => Number(price.replace('$', '')));
+    const sortedPrices = [...prices].sort((a, b) => a - b);
 
-  // Select Name Z to A sorting
-  await page.locator('[data-test="product-sort-container"]').selectOption('za');
+    expect(prices).toEqual(sortedPrices);
+  });
 
-  // Get product names
-  const productNames = await page.locator('.inventory_item_name').allTextContents();
+  test('TC_PRODUCTS_006 - Sort Products by Price High to Low', async () => {
+    await productsPage.sortProducts('hilo');
 
-  // Verify reverse alphabetical order
-  const sortedNames = [...productNames].sort((a, b) => b.localeCompare(a));
+    const priceTexts = await productsPage.getProductPrices();
+    const prices = priceTexts.map(price => Number(price.replace('$', '')));
+    const sortedPrices = [...prices].sort((a, b) => b - a);
 
-  expect(productNames).toEqual(sortedNames);
-});
+    expect(prices).toEqual(sortedPrices);
+  });
 
-test('TC_PRODUCTS_005 - Sort Products by Price Low to High', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_PRODUCTS_007 - Add Product to Cart', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
 
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    expect(
+      await productsPage.getCartBadgeCount()
+    ).toBe('1');
 
-  // Select Price Low to High sorting
-  await page.locator('[data-test="product-sort-container"]').selectOption('lohi');
+    expect(
+      await productsPage.isProductRemoveButtonVisible('sauce-labs-backpack')
+    ).toBe(true);
+  });
 
-  // Get product prices
-  const priceTexts = await page.locator('.inventory_item_price').allTextContents();
-  const prices = priceTexts.map(price => Number(price.replace('$', '')));
+  test('TC_PRODUCTS_008 - Remove Product from Cart', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.removeProduct('sauce-labs-backpack');
 
-  // Verify ascending price order
-  const sortedPrices = [...prices].sort((a, b) => a - b);
+    expect(
+      await productsPage.getCartBadgeCount()
+    ).toBe('0');
 
-  expect(prices).toEqual(sortedPrices);
-});
+    expect(
+      await productsPage.isProductAddButtonVisible('sauce-labs-backpack')
+    ).toBe(true);
+  });
 
-test('TC_PRODUCTS_006 - Sort Products by Price High to Low', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_PRODUCTS_009 - Add Two Products to Cart', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.addProduct('sauce-labs-bike-light');
 
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    expect(
+      await productsPage.getCartBadgeCount()
+    ).toBe('2');
+  });
 
-  // Select Price High to Low sorting
-  await page.locator('[data-test="product-sort-container"]').selectOption('hilo');
+  test('TC_PRODUCTS_010 - Open Product Details', async () => {
+    await productsPage.openProductDetails('item-4-title-link');
 
-  // Get product prices
-  const priceTexts = await page.locator('.inventory_item_price').allTextContents();
-  const prices = priceTexts.map(price => Number(price.replace('$', '')));
+    expect(
+      await productsPage.productDetails.isVisible()
+    ).toBe(true);
 
-  // Verify descending price order
-  const sortedPrices = [...prices].sort((a, b) => b - a);
+    await expect(productsPage.productDetailsName)
+      .toHaveText('Sauce Labs Backpack');
+  });
 
-  expect(prices).toEqual(sortedPrices);
-});
-
-test('TC_PRODUCTS_007 - Add Product to Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add first product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-
-  // Verify cart badge
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
-
-  // Verify button changes to Remove
-  await expect(
-    page.locator('[data-test="remove-sauce-labs-backpack"]')
-  ).toBeVisible();
-});
-
-test('TC_PRODUCTS_008 - Remove Product from Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-
-  // Remove product from cart
-  await page.locator('[data-test="remove-sauce-labs-backpack"]').click();
-
-  // Verify cart badge is removed
-  await expect(page.locator('.shopping_cart_badge')).toHaveCount(0);
-
-  // Verify button changes back to Add to cart
-  await expect(
-    page.locator('[data-test="add-to-cart-sauce-labs-backpack"]')
-  ).toBeVisible();
-});
-
-test('TC_PRODUCTS_009 - Add Two Products to Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add two products
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
-
-  // Verify cart badge shows 2
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
-});
-
-test('TC_PRODUCTS_010 - Open Product Details', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Click on the first product name
-  await page.locator('[data-test="item-4-title-link"]').click();
-
-  // Verify product details page
-  await expect(page.locator('div.inventory_details')).toBeVisible();
-  await expect(page.locator('.inventory_details_name')).toHaveText('Sauce Labs Backpack');
 });

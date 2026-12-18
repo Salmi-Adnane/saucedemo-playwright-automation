@@ -12,15 +12,21 @@ class ProductsPage {
     this.cartBadge = page.locator('.shopping_cart_badge');
     this.cartLink = page.locator('.shopping_cart_link');
     this.menuButton = page.locator('#react-burger-menu-btn');
+
+    // Product Details
+    this.productDetails = page.locator('div.inventory_details');
+    this.productDetailsName = page.locator('.inventory_details_name');
   }
 
   // Verify Products Page
   async isProductsPageDisplayed() {
+    await this.pageTitle.waitFor({ state: 'visible' });
     return await this.pageTitle.textContent() === 'Products';
   }
 
   // Get Products Count
   async getProductsCount() {
+    await this.productsList.first().waitFor({ state: 'visible' });
     return await this.productsList.count();
   }
 
@@ -29,19 +35,50 @@ class ProductsPage {
     await this.sortDropdown.selectOption(option);
   }
 
+  // Get Product Names
+  async getProductNames() {
+    return await this.productNames.allTextContents();
+  }
+
+  // Get Product Prices
+  async getProductPrices() {
+    return await this.productPrices.allTextContents();
+  }
+
   // Add Product to Cart
   async addProduct(product) {
     await this.page.locator(`[data-test="add-to-cart-${product}"]`).click();
   }
 
-  // Remove Product from Cart
+  // Remove Product from Products Page
   async removeProduct(product) {
     await this.page.locator(`[data-test="remove-${product}"]`).click();
+  }
+
+  // Verify Remove Button
+  async isProductRemoveButtonVisible(product) {
+    return await this.page
+      .locator(`[data-test="remove-${product}"]`)
+      .isVisible();
+  }
+
+  // Verify Add Button
+  async isProductAddButtonVisible(product) {
+    return await this.page
+      .locator(`[data-test="add-to-cart-${product}"]`)
+      .isVisible();
+  }
+
+  // Open Product Details
+  async openProductDetails(productId) {
+    await this.page.locator(`[data-test="${productId}"]`).click();
+    await this.productDetails.waitFor({ state: 'visible' });
   }
 
   // Open Shopping Cart
   async openCart() {
     await this.cartLink.click();
+    await this.page.waitForURL('**/cart.html');
   }
 
   // Get Cart Badge Count
@@ -52,7 +89,7 @@ class ProductsPage {
     return '0';
   }
 
-  // Open Side Menu
+  // Open Menu
   async openMenu() {
     await this.menuButton.click();
   }

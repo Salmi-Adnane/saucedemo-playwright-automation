@@ -1,150 +1,84 @@
 
 const { test, expect } = require('@playwright/test');
+const LoginPage = require('../pages/LoginPage');
 
-test('TC_LOGIN_001 - Valid Login', async ({ page }) => {
+test.describe('Login Tests - Page Object Model', () => {
 
-  // Navigate to SauceDemo
-  await page.goto('https://www.saucedemo.com/');
+  let loginPage;
 
-  // Enter valid username
-  await page.locator('[data-test="username"]').fill('standard_user');
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    await loginPage.navigate();
+  });
 
-  // Enter valid password
-  await page.locator('[data-test="password"]').fill('secret_sauce');
+  test('TC_LOGIN_001 - Valid Login', async ({ page }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
 
-  // Click on Login button
-  await page.locator('[data-test="login-button"]').click();
+    await expect(page).toHaveURL(/inventory.html/);
+    await expect(page.locator('.title')).toHaveText('Products');
+  });
 
-  // Verify successful login
-  await expect(page).toHaveURL(/inventory.html/);
+  test('TC_LOGIN_002 - Locked Out User', async () => {
+    await loginPage.login('locked_out_user', 'secret_sauce');
 
-  // Verify Products page is displayed
-  await expect(page.locator('.title')).toHaveText('Products');
+    await expect(loginPage.errorMessage)
+      .toContainText('Sorry, this user has been locked out');
+  });
 
-});
-test('TC_LOGIN_002 - Locked Out User', async ({ page }) => {
+  test('TC_LOGIN_003 - Invalid Username', async () => {
+    await loginPage.login('wrong_user', 'secret_sauce');
 
-  await page.goto('https://www.saucedemo.com/');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username and password do not match');
+  });
 
-  await page.locator('[data-test="username"]').fill('locked_out_user');
+  test('TC_LOGIN_004 - Invalid Password', async () => {
+    await loginPage.login('standard_user', 'wrong_password');
 
-  await page.locator('[data-test="password"]').fill('secret_sauce');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username and password do not match');
+  });
 
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_LOGIN_005 - Invalid Username and Password', async () => {
+    await loginPage.login('wrong_user', 'wrong_password');
 
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Sorry, this user has been locked out');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username and password do not match');
+  });
 
-});
-test('TC_LOGIN_003 - Invalid Username', async ({ page }) => {
+  test('TC_LOGIN_006 - Empty Username', async () => {
+    await loginPage.login('', 'secret_sauce');
 
-  await page.goto('https://www.saucedemo.com/');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username is required');
+  });
 
-  await page.locator('[data-test="username"]').fill('wrong_user');
+  test('TC_LOGIN_007 - Empty Password', async () => {
+    await loginPage.login('standard_user', '');
 
-  await page.locator('[data-test="password"]').fill('secret_sauce');
+    await expect(loginPage.errorMessage)
+      .toContainText('Password is required');
+  });
 
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_LOGIN_008 - Empty Username and Password', async () => {
+    await loginPage.login('', '');
 
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username and password do not match');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username is required');
+  });
 
-});
-test('TC_LOGIN_004 - Invalid Password', async ({ page }) => {
+  test('TC_LOGIN_009 - Uppercase Username', async () => {
+    await loginPage.login('STANDARD_USER', 'secret_sauce');
 
-  await page.goto('https://www.saucedemo.com/');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username and password do not match');
+  });
 
-  await page.locator('[data-test="username"]').fill('standard_user');
+  test('TC_LOGIN_010 - Uppercase Password', async () => {
+    await loginPage.login('standard_user', 'SECRET_SAUCE');
 
-  await page.locator('[data-test="password"]').fill('wrong_password');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username and password do not match');
-
-});
-test('TC_LOGIN_005 - Invalid Username and Password', async ({ page }) => {
-
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('wrong_user');
-
-  await page.locator('[data-test="password"]').fill('wrong_password');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username and password do not match');
-
-});
-test('TC_LOGIN_006 - Empty Username', async ({ page }) => {
-
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('');
-
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username is required');
-
-});
-test('TC_LOGIN_007 - Empty Password', async ({ page }) => {
-
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-
-  await page.locator('[data-test="password"]').fill('');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Password is required');
-
-});
-test('TC_LOGIN_008 - Empty Username and Password', async ({ page }) => {
-
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('');
-
-  await page.locator('[data-test="password"]').fill('');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username is required');
-
-});
-test('TC_LOGIN_009 - Uppercase Username', async ({ page }) => {
-
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('STANDARD_USER');
-
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username and password do not match');
-
-});
-test('TC_LOGIN_010 - Uppercase Password', async ({ page }) => {
-
-  await page.goto('https://www.saucedemo.com/');
-
-  await page.locator('[data-test="username"]').fill('standard_user');
-
-  await page.locator('[data-test="password"]').fill('SECRET_SAUCE');
-
-  await page.locator('[data-test="login-button"]').click();
-
-  await expect(page.locator('[data-test="error"]'))
-    .toContainText('Username and password do not match');
+    await expect(loginPage.errorMessage)
+      .toContainText('Username and password do not match');
+  });
 
 });

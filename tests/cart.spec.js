@@ -1,185 +1,100 @@
 
 const { test, expect } = require('@playwright/test');
 
-test('TC_CART_001 - Verify Shopping Cart Page', async ({ page }) => {
-  // Open SauceDemo
-  await page.goto('https://www.saucedemo.com/');
+const LoginPage = require('../pages/LoginPage');
+const ProductsPage = require('../pages/ProductsPage');
+const CartPage = require('../pages/CartPage');
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+test.describe('Shopping Cart Tests - Page Object Model', () => {
+  let loginPage;
+  let productsPage;
+  let cartPage;
 
-  // Add a product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    productsPage = new ProductsPage(page);
+    cartPage = new CartPage(page);
 
-  // Open shopping cart
-  await page.locator('.shopping_cart_link').click();
+    await loginPage.navigate();
+    await loginPage.login('standard_user', 'secret_sauce');
+  });
 
-  // Verify shopping cart page
-  await expect(page).toHaveURL(/cart.html/);
-  await expect(page.locator('.title')).toHaveText('Your Cart');
-});
+  test('TC_CART_001 - Verify Shopping Cart Page', async ({ page }) => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-test('TC_CART_002 - Verify Product in Shopping Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    await expect(page).toHaveURL(/cart.html/);
+    expect(await cartPage.isCartPageDisplayed()).toBe(true);
+  });
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_CART_002 - Verify Product Name in Cart', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+    expect(await cartPage.getProductName()).toBe('Sauce Labs Backpack');
+  });
 
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
+  test('TC_CART_003 - Verify Product Quantity', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Verify product name
-  await expect(page.locator('.cart_item .inventory_item_name'))
-  .toHaveText('Sauce Labs Backpack');
+    expect(await cartPage.getProductQuantity()).toBe('1');
+  });
 
-  // Verify product quantity
-  await expect(page.locator('.cart_quantity'))
-    .toHaveText('1');
-});
-test('TC_CART_003 - Verify Product Quantity in Shopping Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_CART_004 - Verify Product Price', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    expect(await cartPage.getProductPrice()).toBe('$29.99');
+  });
 
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  test('TC_CART_005 - Remove Product from Cart', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
+    await cartPage.removeProduct('sauce-labs-backpack');
 
-  // Verify product quantity
-  await expect(page.locator('.cart_quantity')).toHaveText('1');
-});
-test('TC_CART_004 - Verify Product Price in Shopping Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+    expect(await cartPage.getCartItemsCount()).toBe(0);
+  });
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+  test('TC_CART_006 - Continue Shopping', async ({ page }) => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+    await cartPage.continueShopping();
 
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
+    await expect(page).toHaveURL(/inventory.html/);
+await expect(page.locator('.title')).toHaveText('Products');
+  });
 
-  // Verify product price
-  await expect(page.locator('.cart_item .inventory_item_price'))
-    .toHaveText('$29.99');
-});
-test('TC_CART_005 - Remove Product from Shopping Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_CART_007 - Verify Cart Badge', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    expect(await productsPage.getCartBadgeCount()).toBe('1');
+  });
 
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+  test('TC_CART_008 - Remove Product and Verify Cart Badge', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
+    await cartPage.removeProduct('sauce-labs-backpack');
 
-  // Remove product
-  await page.locator('[data-test="remove-sauce-labs-backpack"]').click();
+    expect(await productsPage.getCartBadgeCount()).toBe('0');
+  });
 
-  // Verify cart is empty
-  await expect(page.locator('.cart_item')).toHaveCount(0);
-});
-test('TC_CART_006 - Continue Shopping Navigation', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
+  test('TC_CART_009 - Verify Multiple Products in Cart', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.addProduct('sauce-labs-bike-light');
+    await productsPage.openCart();
 
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+    expect(await cartPage.getCartItemsCount()).toBe(2);
+    expect(await productsPage.getCartBadgeCount()).toBe('2');
+  });
 
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
+  test('TC_CART_010 - Verify Checkout Button', async () => {
+    await productsPage.addProduct('sauce-labs-backpack');
+    await productsPage.openCart();
 
-  // Click Continue Shopping
-  await page.locator('[data-test="continue-shopping"]').click();
-
-  // Verify navigation to Products page
-  await expect(page).toHaveURL(/inventory.html/);
-  await expect(page.locator('.title')).toHaveText('Products');
-});
-test('TC_CART_007 - Verify Cart Badge After Adding Product', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-
-  // Verify cart badge
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('1');
-});
-test('TC_CART_008 - Verify Cart Badge After Removing Product', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-
-  // Remove product from cart
-  await page.locator('[data-test="remove-sauce-labs-backpack"]').click();
-
-  // Verify cart badge is no longer visible
-  await expect(page.locator('.shopping_cart_badge')).toHaveCount(0);
-});
-test('TC_CART_009 - Add Multiple Products to Shopping Cart', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add two products
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-  await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
-
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
-
-  // Verify cart contains two products
-  await expect(page.locator('.cart_item')).toHaveCount(2);
-  await expect(page.locator('.shopping_cart_badge')).toHaveText('2');
-});
-test('TC_CART_010 - Verify Checkout Button Visibility', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');
-
-  // Login
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
-
-  // Add product to cart
-  await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-
-  // Open cart
-  await page.locator('.shopping_cart_link').click();
-
-  // Verify Checkout button is visible
-  await expect(page.locator('[data-test="checkout"]')).toBeVisible();
+    expect(await cartPage.isCheckoutButtonVisible()).toBe(true);
+  });
 });

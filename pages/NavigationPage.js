@@ -13,6 +13,8 @@ class NavigationPage {
     this.resetAppStateLink = page.locator('[data-test="reset-sidebar-link"]');
 
     this.cartBadge = page.locator('.shopping_cart_badge');
+    this.loginButton = page.locator('[data-test="login-button"]');
+    this.productsPageTitle = page.locator('.title');
   }
 
   // Open Side Menu
@@ -48,6 +50,11 @@ class NavigationPage {
   // Check Cart Badge
   async isCartBadgeVisible() {
     return await this.cartBadge.isVisible();
+  }
+
+  // Verify Login Button
+  async isLoginButtonVisible() {
+    return await this.loginButton.isVisible();
   }
 }
 

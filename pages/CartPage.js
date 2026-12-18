@@ -20,8 +20,11 @@ class CartPage {
   }
 
   // Get Cart Items Count
-  async getCartItemsCount() {
-    return await this.cartItems.count();
+ 
+async getCartItemsCount() {
+  await this.pageTitle.waitFor({ state: 'visible' });
+  await this.page.waitForLoadState('networkidle');
+  return await this.cartItems.count();
   }
 
   // Get Product Name
@@ -37,6 +40,17 @@ class CartPage {
   // Get Product Quantity
   async getProductQuantity(index = 0) {
     return await this.productQuantities.nth(index).textContent();
+  }
+
+  // Remove Product from Cart
+  async removeProduct(product) {
+    await this.page.locator(`[data-test="remove-${product}"]`).click();
+  }
+
+  // Verify Checkout Button
+  async isCheckoutButtonVisible() {
+    await this.checkoutButton.waitFor({ state: 'visible' });
+    return await this.checkoutButton.isVisible();
   }
 
   // Continue Shopping
