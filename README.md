@@ -2,19 +2,18 @@
 
 ## Project Overview
 
-This project demonstrates practical skills in **Web UI Automation Testing** using Playwright and JavaScript on the SauceDemo demo e-commerce application.
+This project demonstrates practical skills in **Web UI Automation Testing** using Playwright and JavaScript.
 
-The objective is to automate functional test scenarios, validate application behavior, verify user interactions, and document test execution results.
+The objective is to automate functional test scenarios for the SauceDemo e-commerce application, covering the main user journeys from login to order completion.
 
 ## Tools & Technologies
 
-- Playwright Test
-- JavaScript
-- Node.js
-- Chromium
-- Git & GitHub
-- GitHub Actions
-- Visual Studio Code
+- **Automation Framework:** Playwright
+- **Programming Language:** JavaScript
+- **Runtime Environment:** Node.js
+- **Browser:** Chromium
+- **Version Control:** Git & GitHub
+- **CI/CD:** GitHub Actions
 
 ## Project Structure
 
@@ -25,17 +24,20 @@ SauceDemo_Playwright_Automation/
 │   ├── example.spec.js
 │   ├── login.spec.js
 │   ├── products.spec.js
-│   └── cart.spec.js
+│   ├── cart.spec.js
+│   └── checkout.spec.js
 │
 ├── Test-Cases/
 │   ├── Login_Test_Cases.md
 │   ├── Products_Test_Cases.md
-│   └── Shopping_Cart_Test_Cases.md
+│   ├── Shopping_Cart_Test_Cases.md
+│   └── Checkout_Test_Cases.md
 │
 ├── Test-Execution/
 │   ├── Login_Execution_Report.md
 │   ├── Products_Execution_Report.md
-│   └── Shopping_Cart_Execution_Report.md
+│   ├── Shopping_Cart_Execution_Report.md
+│   └── Checkout_Execution_Report.md
 │
 ├── .github/
 │   └── workflows/
@@ -50,108 +52,102 @@ SauceDemo_Playwright_Automation/
 
 ## Test Coverage
 
-### 1. Login Module
+The project covers four main functional modules:
 
-- 10 automated test cases
-- Valid and invalid login scenarios
+| Module | Test Cases | Passed | Failed | Pass Rate |
+|---|---:|---:|---:|---:|
+| Login | 10 | 10 | 0 | 100% |
+| Products | 10 | 10 | 0 | 100% |
+| Shopping Cart | 10 | 10 | 0 | 100% |
+| Checkout | 10 | 10 | 0 | 100% |
+| **Total** | **40** | **40** | **0** | **100%** |
+
+### Functional Testing Scenarios
+
+**1. Login Module**
+- Valid and invalid login credentials
 - Locked-out user validation
-- Empty fields validation
+- Empty field validation
 - Case sensitivity validation
 
-**Execution Result:** 10 Passed / 10 – 100%
-
-### 2. Products Module
-
-- 10 automated test cases
-- Products page validation
-- Products count verification
-- Sorting by product name
-- Sorting by price
+**2. Products Module**
+- Products page verification
+- Products count validation
+- Sorting by name and price
 - Add and remove products
-- Product details validation
+- Product details verification
 
-**Execution Result:** 10 Passed / 10 – 100%
-
-### 3. Shopping Cart Module
-
-- 10 automated test cases
-- Shopping cart page validation
-- Product name, quantity, and price verification
-- Remove products from cart
-- Continue Shopping navigation
+**3. Shopping Cart Module**
+- Cart page verification
+- Product details and quantity
+- Product price validation
+- Add and remove products
 - Cart badge validation
-- Multiple products validation
-- Checkout button visibility
+- Navigation and checkout button verification
 
-**Execution Result:** 10 Passed / 10 – 100%
+**4. Checkout Module**
+- Checkout information page
+- First name, last name and postal code validation
+- Checkout overview verification
+- Product details and price validation
+- Item total calculation
+- Cancel checkout navigation
+- Order completion verification
 
-### 4. Playwright Example Tests
+## Test Execution
 
-- 2 additional Playwright example tests.
-
-**Execution Result:** 2 Passed / 2 – 100%
-
-## Overall Test Execution Summary
-
-| Metric | Result |
-|---|---:|
-| Total Test Cases | 32 |
-| Passed | 32 |
-| Failed | 0 |
-| Pass Rate | 100% |
-| Browser | Chromium |
-| Workers | 1 |
-| Execution Time | 32 seconds |
-
-## How to Run Tests
-
-Install project dependencies:
-
-```bash
-npm install
-```
-
-Run all tests:
+Run all tests on Chromium sequentially:
 
 ```bash
 npx playwright test --project=chromium --workers=1
 ```
 
-Run Login tests:
+Run individual test modules:
 
 ```bash
 npx playwright test tests/login.spec.js --project=chromium --workers=1
-```
 
-Run Products tests:
-
-```bash
 npx playwright test tests/products.spec.js --project=chromium --workers=1
-```
 
-Run Shopping Cart tests:
-
-```bash
 npx playwright test tests/cart.spec.js --project=chromium --workers=1
+
+npx playwright test tests/checkout.spec.js --project=chromium --workers=1
 ```
 
-Generate and display the HTML report:
+Generate and open the HTML test report:
 
 ```bash
 npx playwright show-report
 ```
 
-## Test Execution Report
+## Test Results
 
-All 32 automated tests passed successfully in Chromium.
+- **Functional Test Cases:** 40
+- **Passed:** 40
+- **Failed:** 0
+- **Functional Pass Rate:** 100%
+- **Browser:** Chromium
+- **Execution Mode:** Sequential (1 Worker)
 
-- 32 Passed
-- 0 Failed
-- 100% Pass Rate
+The two generated Playwright example tests are additional to the 40 functional test cases.
+
+## Project Status
+
+| Module | Status |
+|---|---|
+| Login | Completed |
+| Products | Completed |
+| Shopping Cart | Completed |
+| Checkout | Completed |
 
 ## Author
 
 **Adnane Salmi**
 
-- GitHub: https://github.com/Salmi-Adnane
-- LinkedIn: https://www.linkedin.com/in/salmi-adnane/
+GitHub: https://github.com/Salmi-Adnane
+
+LinkedIn: https://www.linkedin.com/in/salmi-adnane/
+
+---
+
+*This project is part of my QA Automation learning journey and demonstrates practical experience in functional UI automation, test case design, test execution and test documentation using Playwright and JavaScript.*
