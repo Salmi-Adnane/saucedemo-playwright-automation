@@ -1,19 +1,22 @@
-# SauceDemo – Playwright Automation Testing
+# SauceDemo – Playwright Automation Testing Portfolio
 
 ## Project Overview
 
-This project demonstrates practical skills in **Web UI Automation Testing** using Playwright and JavaScript.
+This project is a Web UI Automation Testing portfolio developed using **Playwright Test and JavaScript**.
 
-The objective is to automate functional test scenarios for the SauceDemo e-commerce application, covering the main user journeys from login to order completion.
+It focuses on automating functional test scenarios for the SauceDemo e-commerce application, covering five key application modules: Login, Products, Shopping Cart, Checkout, and Navigation.
+
+The project demonstrates practical skills in test automation, test case design, test execution, assertions, and test documentation.
 
 ## Tools & Technologies
 
-- **Automation Framework:** Playwright
+- **Automation Framework:** Playwright Test
 - **Programming Language:** JavaScript
 - **Runtime Environment:** Node.js
 - **Browser:** Chromium
 - **Version Control:** Git & GitHub
 - **CI/CD:** GitHub Actions
+- **Reporting:** Playwright HTML Report
 
 ## Project Structure
 
@@ -25,19 +28,22 @@ SauceDemo_Playwright_Automation/
 │   ├── login.spec.js
 │   ├── products.spec.js
 │   ├── cart.spec.js
-│   └── checkout.spec.js
+│   ├── checkout.spec.js
+│   └── navigation.spec.js
 │
 ├── Test-Cases/
 │   ├── Login_Test_Cases.md
 │   ├── Products_Test_Cases.md
 │   ├── Shopping_Cart_Test_Cases.md
-│   └── Checkout_Test_Cases.md
+│   ├── Checkout_Test_Cases.md
+│   └── Navigation_Test_Cases.md
 │
 ├── Test-Execution/
 │   ├── Login_Execution_Report.md
 │   ├── Products_Execution_Report.md
 │   ├── Shopping_Cart_Execution_Report.md
-│   └── Checkout_Execution_Report.md
+│   ├── Checkout_Execution_Report.md
+│   └── Navigation_Execution_Report.md
 │
 ├── .github/
 │   └── workflows/
@@ -52,66 +58,77 @@ SauceDemo_Playwright_Automation/
 
 ## Test Coverage
 
-The project covers four main functional modules:
+The project includes 50 functional automated test cases distributed across five modules.
 
-| Module | Test Cases | Passed | Failed | Pass Rate |
-|---|---:|---:|---:|---:|
-| Login | 10 | 10 | 0 | 100% |
-| Products | 10 | 10 | 0 | 100% |
-| Shopping Cart | 10 | 10 | 0 | 100% |
-| Checkout | 10 | 10 | 0 | 100% |
-| **Total** | **40** | **40** | **0** | **100%** |
+| Module | Test Cases | Passed | Failed |
+|---|---:|---:|---:|
+| Login | 10 | 10 | 0 |
+| Products | 10 | 10 | 0 |
+| Shopping Cart | 10 | 10 | 0 |
+| Checkout | 10 | 10 | 0 |
+| Navigation | 10 | 10 | 0 |
+| **Total** | **50** | **50** | **0** |
 
-### Functional Testing Scenarios
+Two additional Playwright example tests are also included in the project.
 
-**1. Login Module**
-- Valid and invalid login credentials
-- Locked-out user validation
-- Empty field validation
+## Automated Test Scenarios
+
+### 1. Login
+- Valid login
+- Locked-out user
+- Invalid credentials
+- Empty username and password
 - Case sensitivity validation
 
-**2. Products Module**
+### 2. Products
 - Products page verification
-- Products count validation
+- Products count
 - Sorting by name and price
 - Add and remove products
-- Product details verification
+- Product details navigation
 
-**3. Shopping Cart Module**
-- Cart page verification
+### 3. Shopping Cart
+- Shopping cart page verification
 - Product details and quantity
 - Product price validation
 - Add and remove products
 - Cart badge validation
-- Navigation and checkout button verification
+- Continue shopping navigation
 
-**4. Checkout Module**
+### 4. Checkout
 - Checkout information page
-- First name, last name and postal code validation
-- Checkout overview verification
-- Product details and price validation
-- Item total calculation
-- Cancel checkout navigation
-- Order completion verification
+- First name, last name, and postal code validation
+- Checkout overview
+- Product details and price calculation
+- Cancel checkout
+- Order completion
+
+### 5. Navigation
+- Menu button visibility
+- Opening and closing the side menu
+- All Items navigation
+- About link destination
+- Logout functionality
+- Reset App State
+- Menu reopening
+- Navigation links visibility
 
 ## Test Execution
 
-Run all tests on Chromium sequentially:
+Run all tests using Chromium with a single worker:
 
 ```bash
 npx playwright test --project=chromium --workers=1
 ```
 
-Run individual test modules:
+Run a specific test module:
 
 ```bash
 npx playwright test tests/login.spec.js --project=chromium --workers=1
-
 npx playwright test tests/products.spec.js --project=chromium --workers=1
-
 npx playwright test tests/cart.spec.js --project=chromium --workers=1
-
 npx playwright test tests/checkout.spec.js --project=chromium --workers=1
+npx playwright test tests/navigation.spec.js --project=chromium --workers=1
 ```
 
 Generate and open the HTML test report:
@@ -120,16 +137,40 @@ Generate and open the HTML test report:
 npx playwright show-report
 ```
 
-## Test Results
+## Test Execution Results
 
-- **Functional Test Cases:** 40
-- **Passed:** 40
-- **Failed:** 0
-- **Functional Pass Rate:** 100%
-- **Browser:** Chromium
-- **Execution Mode:** Sequential (1 Worker)
+### Functional Test Results
 
-The two generated Playwright example tests are additional to the 40 functional test cases.
+- Total Functional Test Cases: **50**
+- Passed: **50**
+- Failed: **0**
+- Pass Rate: **100%**
+
+### Full Test Suite
+
+The full test execution includes 50 functional test cases and 2 additional Playwright example tests.
+
+- Total Tests: **52**
+- Passed: **52**
+- Failed: **0**
+- Execution Time: **31.1 seconds**
+- Browser: Chromium
+
+**Final Result: 52 Passed – 0 Failed.**
+
+## Key Skills Demonstrated
+
+- Web UI Automation Testing
+- Playwright Test Framework
+- JavaScript
+- Functional Testing
+- Test Case Design
+- Test Execution
+- Assertions and Locators
+- UI Validation
+- Test Documentation
+- Git & GitHub
+- Automated Test Reporting
 
 ## Project Status
 
@@ -139,15 +180,19 @@ The two generated Playwright example tests are additional to the 40 functional t
 | Products | Completed |
 | Shopping Cart | Completed |
 | Checkout | Completed |
+| Navigation | Completed |
 
 ## Author
 
 **Adnane Salmi**
 
-GitHub: https://github.com/Salmi-Adnane
+- GitHub: [Salmi-Adnane](https://github.com/Salmi-Adnane)
+- LinkedIn: [Adnane Salmi](https://www.linkedin.com/in/salmi-adnane/)
 
-LinkedIn: https://www.linkedin.com/in/salmi-adnane/
+## Disclaimer
+
+This project is developed for educational and portfolio purposes using the publicly available SauceDemo demo application.
 
 ---
 
-*This project is part of my QA Automation learning journey and demonstrates practical experience in functional UI automation, test case design, test execution and test documentation using Playwright and JavaScript.*
+*Part of my QA Automation learning journey, demonstrating hands-on practice in automated functional testing, test design, execution, and documentation.*
