@@ -47,14 +47,16 @@ export default defineConfig({
         username: 'problem_user',
       },
     },
-// Performance Glitch User
-{
-  name: 'performance-user',
-  use: {
-    ...devices['Desktop Chrome'],
-    username: 'performance_glitch_user',
-  },
-},
+
+    // Performance Glitch User
+    {
+      name: 'performance-user',
+      use: {
+        ...devices['Desktop Chrome'],
+        username: 'performance_glitch_user',
+      },
+    },
+
     // Firefox
     {
       name: 'firefox',
@@ -69,6 +71,12 @@ export default defineConfig({
       use: {
         ...devices['Desktop Safari'],
       },
+    },
+
+    // API Testing
+    {
+      name: 'api',
+      testMatch: '**/*.api.spec.js',
     },
 
   ],

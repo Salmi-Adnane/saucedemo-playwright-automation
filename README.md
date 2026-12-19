@@ -1,33 +1,56 @@
 # SauceDemo Playwright Automation
 
-Automated functional testing project for the [SauceDemo](https://www.saucedemo.com/) web application using **Playwright Test**, **JavaScript**, and the **Page Object Model (POM)** design pattern.
+An end-to-end QA Automation portfolio project built with **Playwright Test**, **JavaScript**, and modern automation testing practices.
+
+The project combines automated functional UI testing and REST API testing to validate key e-commerce workflows using the [SauceDemo](https://www.saucedemo.com/) application and [JSONPlaceholder](https://jsonplaceholder.typicode.com/) API.
 
 ## Project Overview
 
-This project automates key e-commerce workflows to validate application functionality, user interactions, and navigation.
+This project demonstrates practical skills in test automation, test architecture, API validation, and continuous integration.
 
-**Key Highlights:**
-- 50 functional automated test cases.
-- 5 test modules.
+### Key Highlights
+
+- 50 functional UI test cases.
+- 10 automated REST API tests.
+- 5 functional test modules.
 - Page Object Model (POM) architecture.
 - 5 reusable Page Object classes.
+- Custom Playwright fixtures.
+- Multi-user testing.
 - Cross-browser testing configuration.
-- GitHub Actions integration.
-- Automated HTML test reports.
+- Parallel test execution.
+- Test tagging and filtering.
+- Retry mechanism.
+- HTML test reporting.
+- GitHub Actions CI/CD integration.
 
 ## Technologies & Tools
 
 - Playwright Test
 - JavaScript
 - Node.js
+- REST API Testing
+- JSON
 - Page Object Model (POM)
+- Custom Fixtures
 - Git & GitHub
 - GitHub Actions
+- JSONPlaceholder API
 
 ## Project Structure
 
 ```text
 SauceDemo_Playwright_Automation/
+│
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+│
+├── config/
+│   └── api.config.js
+│
+├── fixtures/
+│   └── test-fixtures.js
 │
 ├── pages/
 │   ├── LoginPage.js
@@ -37,21 +60,21 @@ SauceDemo_Playwright_Automation/
 │   └── NavigationPage.js
 │
 ├── tests/
+│   ├── api-tests/
+│   │   ├── posts.api.spec.js
+│   │   └── README.md
+│   │
 │   ├── login.spec.js
 │   ├── products.spec.js
 │   ├── cart.spec.js
 │   ├── checkout.spec.js
 │   ├── navigation.spec.js
+│   ├── custom-fixture.spec.js
 │   ├── pom.spec.js
 │   └── example.spec.js
 │
 ├── Test-Cases/
-│
 ├── Test-Execution/
-│
-├── .github/
-│   └── workflows/
-│       └── playwright.yml
 │
 ├── playwright.config.js
 ├── package.json
@@ -59,6 +82,8 @@ SauceDemo_Playwright_Automation/
 ```
 
 ## Automated Test Coverage
+
+### 1. Functional UI Testing
 
 | Module | Test Cases |
 |---|---:|
@@ -69,40 +94,101 @@ SauceDemo_Playwright_Automation/
 | Navigation | 10 |
 | **Total Functional Tests** | **50** |
 
-### Additional Tests
+### 2. API Testing
 
-- 3 Page Object Model validation tests.
-- 2 Playwright example tests.
+Automated REST API tests using Playwright's APIRequest fixture and JSONPlaceholder.
 
-## Test Execution Results
+| Test ID | Method | Endpoint | Description |
+|---|---|---|---|
+| TC_API_001 | GET | `/posts` | Retrieve all posts |
+| TC_API_002 | GET | `/posts/1` | Retrieve a single post |
+| TC_API_003 | POST | `/posts` | Create a post |
+| TC_API_004 | DELETE | `/posts/1` | Delete a post |
+| TC_API_005 | PUT | `/posts/1` | Update a post |
+| TC_API_006 | PATCH | `/posts/1` | Partially update a post |
+| TC_API_007 | GET | `/posts/9999` | Validate 404 response |
+| TC_API_008 | GET | `/posts?userId=1` | Filter posts by user ID |
+| TC_API_009 | GET | `/posts/1` | Validate response headers |
+| TC_API_010 | POST | `/posts` | Validate response structure |
 
-**Latest full test execution:**
+**API Base URL:** `https://jsonplaceholder.typicode.com`
 
-| Metric | Result |
-|---|---:|
-| Total Tests | 55 |
-| Passed | 55 |
-| Failed | 0 |
-| Pass Rate | 100% |
-| Execution Time | 52.0 seconds |
+### 3. Additional Automation Tests
 
-**Status: All tests passed successfully.**
+- Page Object Model validation.
+- Custom fixture validation.
+- Login scenarios with different user accounts.
+- Playwright example tests.
 
-## Page Object Model Architecture
+## Advanced Playwright Features
 
-The project uses the Page Object Model design pattern to improve test maintainability, readability, and reusability.
+### Page Object Model (POM)
 
-Each page class encapsulates:
-- Page locators.
-- User interactions.
-- Reusable page methods.
+Five reusable page classes encapsulate locators and user interactions:
 
-Implemented Page Objects:
 - LoginPage
 - ProductsPage
 - CartPage
 - CheckoutPage
 - NavigationPage
+
+### Custom Fixtures
+
+Reusable fixtures designed to simplify test setup and execution:
+
+- `loginPage`
+- `loggedInPage`
+- `loggedOutPage`
+- `userPage`
+
+### Multi-User Testing
+
+Test execution with different SauceDemo accounts:
+
+- standard_user
+- locked_out_user
+- problem_user
+- performance_glitch_user
+
+### Parallel Execution
+
+Tests can run simultaneously using multiple workers to improve execution efficiency.
+
+### Test Filtering & Retry
+
+- Smoke and regression test tagging.
+- Test selection using `--grep`.
+- Exclusion using `--grep-invert`.
+- Retry configuration for CI environments.
+
+## Test Execution Results
+
+### Latest Combined Execution
+
+Command:
+
+```bash
+npx playwright test --project=api --project=chromium --workers=4
+```
+
+| Metric | Result |
+|---|---:|
+| Total Tests | 86 |
+| Passed | 83 |
+| Skipped | 3 |
+| Failed | 0 |
+| Execution Time | 33.9 seconds |
+| Workers | 4 |
+
+**Execution Status: Successful – 0 Failed Tests.**
+
+### API Test Execution
+
+```bash
+npx playwright test --project=api --workers=1
+```
+
+**Result: 10 Passed / 10 Tests.**
 
 ## How to Run the Project
 
@@ -130,46 +216,66 @@ npm install
 npx playwright install
 ```
 
-### 5. Run all tests
+### 5. Run all configured tests
 
 ```bash
 npx playwright test
 ```
 
-### 6. Run tests on Chromium
+### 6. Run functional UI tests on Chromium
 
 ```bash
 npx playwright test --project=chromium
 ```
 
-### 7. Run tests with one worker
+### 7. Run API tests
 
 ```bash
-npx playwright test --project=chromium --workers=1
+npx playwright test --project=api
 ```
 
-### 8. Open the HTML report
+### 8. Run UI and API tests together
+
+```bash
+npx playwright test --project=api --project=chromium --workers=4
+```
+
+### 9. Open the HTML report
 
 ```bash
 npx playwright show-report
 ```
 
+## Continuous Integration (CI/CD)
+
+GitHub Actions is configured to execute Playwright tests automatically when code is pushed or pull requests are created.
+
+The workflow includes:
+
+- Repository checkout.
+- Node.js setup.
+- Dependency installation.
+- Playwright browser installation.
+- Automated test execution.
+- HTML report artifact upload.
+
 ## Project Objectives
 
-- Practice automated functional testing.
-- Apply Page Object Model architecture.
-- Improve JavaScript and Playwright skills.
-- Validate critical e-commerce workflows.
-- Build a practical QA Automation portfolio.
+- Develop practical QA Automation skills.
+- Apply maintainable automation architecture.
+- Automate functional and API test scenarios.
+- Practice reusable fixtures and multi-user testing.
+- Improve JavaScript and Playwright knowledge.
+- Understand parallel execution and CI/CD workflows.
+- Build a professional QA Automation portfolio.
 
 ## Author
 
 **Adnane Salmi**
 
-GitHub: https://github.com/Salmi-Adnane
-
-LinkedIn: https://www.linkedin.com/in/salmi-adnane/
+- GitHub: https://github.com/Salmi-Adnane
+- LinkedIn: https://www.linkedin.com/in/salmi-adnane/
 
 ---
 
-*This project was developed for educational and portfolio purposes using the SauceDemo demo application.*
+*Developed for educational and professional portfolio purposes using SauceDemo and JSONPlaceholder.*
