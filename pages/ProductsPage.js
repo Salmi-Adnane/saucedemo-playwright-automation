@@ -21,7 +21,7 @@ class ProductsPage {
   // Verify Products Page
   async isProductsPageDisplayed() {
     await this.pageTitle.waitFor({ state: 'visible' });
-    return await this.pageTitle.textContent() === 'Products';
+    return (await this.pageTitle.textContent())?.trim() === 'Products';
   }
 
   // Get Products Count
@@ -48,6 +48,10 @@ class ProductsPage {
   // Add Product to Cart
   async addProduct(product) {
     await this.page.locator(`[data-test="add-to-cart-${product}"]`).click();
+
+    await this.page
+      .locator(`[data-test="remove-${product}"]`)
+      .waitFor({ state: 'visible' });
   }
 
   // Remove Product from Products Page
@@ -77,8 +81,15 @@ class ProductsPage {
 
   // Open Shopping Cart
   async openCart() {
+    await this.cartLink.waitFor({ state: 'visible' });
     await this.cartLink.click();
+
     await this.page.waitForURL('**/cart.html');
+
+    await this.page
+      .locator('.title')
+      .filter({ hasText: 'Your Cart' })
+      .waitFor({ state: 'visible', timeout: 15000 });
   }
 
   // Get Cart Badge Count

@@ -21,25 +21,29 @@ class CheckoutPage {
   }
 
   // Fill Customer Information
-  async fillCustomerInformation(firstName, lastName, postalCode) {
-    await this.firstNameInput.fill(firstName);
-    await this.lastNameInput.fill(lastName);
-    await this.postalCodeInput.fill(postalCode);
-  }
+ 
+async fillCustomerInformation(firstName, lastName, postalCode) {
+  await this.firstNameInput.fill(firstName);
+  await this.lastNameInput.fill(lastName);
+  await this.postalCodeInput.fill(postalCode);
+}
+
 
   // Continue to Overview
   async continueToOverview() {
+    await this.continueButton.waitFor({ state: 'visible' });
     await this.continueButton.click();
-    await this.pageTitle.waitFor({ state: 'visible' });
   }
 
   // Cancel Checkout
   async cancelCheckout() {
+    await this.cancelButton.waitFor({ state: 'visible' });
     await this.cancelButton.click();
   }
 
   // Finish Order
   async finishOrder() {
+    await this.finishButton.waitFor({ state: 'visible' });
     await this.finishButton.click();
     await this.completeHeader.waitFor({ state: 'visible' });
   }
@@ -47,19 +51,19 @@ class CheckoutPage {
   // Get Error Message
   async getErrorMessage() {
     await this.errorMessage.waitFor({ state: 'visible' });
-    return await this.errorMessage.textContent();
+    return (await this.errorMessage.textContent())?.trim();
   }
 
   // Get Item Total
   async getItemTotal() {
     await this.itemTotal.waitFor({ state: 'visible' });
-    return await this.itemTotal.textContent();
+    return (await this.itemTotal.textContent())?.trim();
   }
 
   // Get Completion Message
   async getCompletionMessage() {
     await this.completeHeader.waitFor({ state: 'visible' });
-    return await this.completeHeader.textContent();
+    return (await this.completeHeader.textContent())?.trim();
   }
 }
 

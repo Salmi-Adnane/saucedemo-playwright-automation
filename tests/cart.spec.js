@@ -19,13 +19,13 @@ test.describe('Shopping Cart Tests - Page Object Model', () => {
     await loginPage.login('standard_user', 'secret_sauce');
   });
 
-  test('TC_CART_001 - Verify Shopping Cart Page', async ({ page }) => {
-    await productsPage.addProduct('sauce-labs-backpack');
-    await productsPage.openCart();
+test('TC_CART_001 - Verify Shopping Cart Page', async ({ page }) => {
+  await productsPage.addProduct('sauce-labs-backpack');
+  await productsPage.openCart();
 
-    await expect(page).toHaveURL(/cart.html/);
-    expect(await cartPage.isCartPageDisplayed()).toBe(true);
-  });
+  await expect(page).toHaveURL(/cart.html/);
+  expect(await cartPage.isCartPageDisplayed()).toBe(true);
+});
 
   test('TC_CART_002 - Verify Product Name in Cart', async () => {
     await productsPage.addProduct('sauce-labs-backpack');

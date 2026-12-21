@@ -19,31 +19,45 @@ class NavigationPage {
 
   // Open Side Menu
   async openMenu() {
-    await this.menuButton.click();
-  }
+  await this.menuButton.waitFor({ state: 'visible' });
+  await this.menuButton.click();
 
+  // Wait until the side menu is fully opened
+  await this.logoutLink.waitFor({
+    state: 'visible',
+    timeout: 10000,
+  });
+}
   // Close Side Menu
   async closeMenu() {
+    await this.closeMenuButton.waitFor({ state: 'visible' });
     await this.closeMenuButton.click();
+
+    await this.menuButton.waitFor({ state: 'visible' });
   }
 
   // Navigate to All Items
   async goToAllItems() {
+    await this.allItemsLink.waitFor({ state: 'visible' });
     await this.allItemsLink.click();
   }
 
   // Navigate to About
   async goToAbout() {
+    await this.aboutLink.waitFor({ state: 'visible' });
     await this.aboutLink.click();
   }
 
   // Logout
   async logout() {
+    await this.logoutLink.waitFor({ state: 'visible' });
     await this.logoutLink.click();
   }
 
   // Reset Application State
   async resetAppState() {
+    await this.resetAppStateLink.waitFor({ state: 'visible' });
+    await this.resetAppStateLink.scrollIntoViewIfNeeded();
     await this.resetAppStateLink.click();
   }
 

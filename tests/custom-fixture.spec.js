@@ -84,7 +84,9 @@ test('TC_FIXTURE_011 - Verify Performance Glitch User Login', async ({ userPage 
 
   await expect(userPage.page).toHaveURL(/inventory.html/);
 
-  await expect(userPage.page.locator('.title')).toHaveText('Products');
+  await expect(userPage.page.locator('.title')).toHaveText('Products', {
+  timeout: 15000,
+});
 
   expect(userPage.username).toBe('performance_glitch_user');
 

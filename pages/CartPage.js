@@ -15,9 +15,13 @@ class CartPage {
   }
 
   // Verify Shopping Cart Page
-  async isCartPageDisplayed() {
-    return await this.pageTitle.textContent() === 'Your Cart';
-  }
+async isCartPageDisplayed() {
+  await this.pageTitle.waitFor({ state: 'visible' });
+
+  const title = await this.pageTitle.textContent();
+
+  return title?.trim() === 'Your Cart';
+}
 
   // Get Cart Items Count
  

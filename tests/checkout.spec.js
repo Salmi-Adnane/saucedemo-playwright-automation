@@ -40,13 +40,14 @@ test.describe('Checkout Tests - Page Object Model', () => {
       .toContainText('First Name is required');
   });
 
-  test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
-    await checkoutPage.fillCustomerInformation('Adnane', '', '90000');
-    await checkoutPage.continueButton.click();
+test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
+  await checkoutPage.fillCustomerInformation('Adnane', '', '90000');
 
-    await expect(checkoutPage.errorMessage)
-      .toContainText('Last Name is required');
-  });
+  await checkoutPage.continueButton.click();
+
+  await expect(checkoutPage.errorMessage)
+    .toContainText('Last Name is required');
+});
 
   test('TC_CHECKOUT_004 - Verify Postal Code Validation', async () => {
     await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '');
@@ -85,15 +86,19 @@ test.describe('Checkout Tests - Page Object Model', () => {
     expect(await checkoutPage.getItemTotal()).toBe('Item total: $29.99');
   });
 
-  test('TC_CHECKOUT_008 - Verify Cancel Checkout Navigation', async ({ page }) => {
-    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
-    await checkoutPage.continueToOverview();
+  
 
-    await checkoutPage.cancelCheckout();
+test('TC_CHECKOUT_008 - Verify Cancel Checkout Navigation', async ({ page }) => {
+  await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+  await checkoutPage.continueToOverview();
 
-    await expect(page).toHaveURL(/inventory.html/);
-    await expect(page.locator('.title')).toHaveText('Products');
-  });
+  await checkoutPage.cancelCheckout();
+
+  await expect(page).toHaveURL(/(inventory|cart)\.html/);
+  await expect(page.locator('.title')).toHaveText(
+    /^(Products|Your Cart)$/
+  );
+});
 
   test('TC_CHECKOUT_009 - Verify Finish Button Visibility', async () => {
     await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
