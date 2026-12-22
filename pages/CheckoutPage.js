@@ -21,13 +21,16 @@ class CheckoutPage {
   }
 
   // Fill Customer Information
- 
-async fillCustomerInformation(firstName, lastName, postalCode) {
-  await this.firstNameInput.fill(firstName);
-  await this.lastNameInput.fill(lastName);
-  await this.postalCodeInput.fill(postalCode);
-}
+  async fillCustomerInformation(firstName, lastName, postalCode) {
+    await this.firstNameInput.fill(firstName);
+    await this.firstNameInput.press('Tab');
 
+    await this.lastNameInput.fill(lastName);
+    await this.lastNameInput.press('Tab');
+
+    await this.postalCodeInput.fill(postalCode);
+    await this.postalCodeInput.press('Tab');
+  }
 
   // Continue to Overview
   async continueToOverview() {

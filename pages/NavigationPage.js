@@ -19,15 +19,34 @@ class NavigationPage {
 
   // Open Side Menu
   async openMenu() {
-  await this.menuButton.waitFor({ state: 'visible' });
-  await this.menuButton.click();
+    await this.menuButton.waitFor({ state: 'visible' });
 
-  // Wait until the side menu is fully opened
-  await this.logoutLink.waitFor({
-    state: 'visible',
-    timeout: 10000,
-  });
-}
+    await this.menuButton.click();
+
+    // Check whether the menu opened
+    try {
+      await this.closeMenuButton.waitFor({
+        state: 'visible',
+        timeout: 5000,
+      });
+    } catch (error) {
+      // Retry only if the menu did not open
+      await this.menuButton.waitFor({ state: 'visible' });
+      await this.menuButton.click();
+
+      await this.closeMenuButton.waitFor({
+        state: 'visible',
+        timeout: 10000,
+      });
+    }
+
+    // Wait until Logout is visible
+    await this.logoutLink.waitFor({
+      state: 'visible',
+      timeout: 10000,
+    });
+  }
+
   // Close Side Menu
   async closeMenu() {
     await this.closeMenuButton.waitFor({ state: 'visible' });
