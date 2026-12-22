@@ -5,60 +5,56 @@ const LoginPage = require('../pages/LoginPage');
 
 const test = base.extend({
 
-  // Fixture 1: Login Page (without automatic login)
+  // Fixture 1: Login Page
   loginPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
-
     await loginPage.navigate();
-
     await use(loginPage);
   },
 
   // Fixture 2: Logged-in Page
   loggedInPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
-
     await loginPage.navigate();
     await loginPage.login('standard_user', 'secret_sauce');
-
     await use(page);
   },
 
   // Fixture 3: Logged-out Page
-loggedOutPage: async ({ page }, use) => {
-  const loginPage = new LoginPage(page);
+  loggedOutPage: async ({ page }, use) => {
+    const loginPage = new LoginPage(page);
+    await loginPage.navigate();
+    await loginPage.login('standard_user', 'secret_sauce');
 
-  await loginPage.navigate();
-  await loginPage.login('standard_user', 'secret_sauce');
+    const menuButton = page.locator('#react-burger-menu-btn');
+    const logoutLink = page.locator('[data-test="logout-sidebar-link"]');
 
-  const menuButton = page.locator('#react-burger-menu-btn');
-  const logoutLink = page.locator('[data-test="logout-sidebar-link"]');
+    await menuButton.waitFor({ state: 'visible' });
+    await menuButton.click();
 
-  await menuButton.waitFor({ state: 'visible' });
-  await menuButton.click();
+    await logoutLink.waitFor({ state: 'visible' });
+    await logoutLink.click();
 
-  await logoutLink.waitFor({ state: 'visible' });
-  await logoutLink.click();
+    await page.waitForURL('https://www.saucedemo.com/');
 
-  await page.waitForURL('https://www.saucedemo.com/');
+    await use(page);
+  },
 
-  await use(page);
-},
-// Fixture 4: Login with Different Users
-userPage: async ({ page }, use, testInfo) => {
-  const loginPage = new LoginPage(page);
+  // Fixture 4: Login with Different Users
+  userPage: async ({ page }, use, testInfo) => {
+    const loginPage = new LoginPage(page);
 
-  const username = testInfo.project.use.username || 'standard_user';
-  const password = 'secret_sauce';
+    const username = testInfo.project.use.username || 'standard_user';
+    const password = 'secret_sauce';
 
-  await loginPage.navigate();
-  await loginPage.login(username, password);
+    await loginPage.navigate();
+    await loginPage.login(username, password);
 
-  await use({
-    page,
-    username,
-  });
-},
+    await use({
+      page,
+      username,
+    });
+  },
 
 });
 

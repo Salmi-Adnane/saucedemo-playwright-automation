@@ -29,15 +29,17 @@ export default defineConfig({
     // Standard User
     {
       name: 'chromium',
-      use: {
-        ...devices['Desktop Chrome'],
-        username: 'standard_user',
+  testIgnore: '**/api-tests/**',
+  use: {
+    ...devices['Desktop Chrome'],
+    username: 'standard_user',
       },
     },
 
     // Locked Out User
     {
       name: 'locked-out-user',
+      testIgnore: '**/api-tests/**',
       use: {
         ...devices['Desktop Chrome'],
         username: 'locked_out_user',
@@ -47,6 +49,7 @@ export default defineConfig({
     // Problem User
     {
       name: 'problem-user',
+      testIgnore: '**/api-tests/**',
       use: {
         ...devices['Desktop Chrome'],
         username: 'problem_user',
@@ -56,6 +59,7 @@ export default defineConfig({
     // Performance Glitch User
     {
       name: 'performance-user',
+      testIgnore: '**/api-tests/**',
       use: {
         ...devices['Desktop Chrome'],
         username: 'performance_glitch_user',
@@ -65,6 +69,7 @@ export default defineConfig({
     // Firefox
     {
       name: 'firefox',
+      testIgnore: '**/api-tests/**',
       use: {
         ...devices['Desktop Firefox'],
       },
@@ -73,6 +78,7 @@ export default defineConfig({
     // WebKit
     {
       name: 'webkit',
+      testIgnore: '**/api-tests/**',
       use: {
         ...devices['Desktop Safari'],
       },
