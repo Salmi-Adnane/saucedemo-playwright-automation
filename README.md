@@ -2,43 +2,47 @@
 
 An end-to-end QA Automation portfolio project built with **Playwright Test**, **JavaScript**, and modern software testing practices.
 
-The project combines automated functional UI testing and REST API testing to validate key e-commerce workflows using the [SauceDemo](https://www.saucedemo.com/) application and [JSONPlaceholder](https://jsonplaceholder.typicode.com/) API.
+This project combines automated functional UI testing and REST API testing to validate key e-commerce workflows using the [SauceDemo](https://www.saucedemo.com/) application and [JSONPlaceholder](https://jsonplaceholder.typicode.com/) API.
 
-It demonstrates maintainable test architecture, cross-browser testing, multi-user scenarios, reusable fixtures, API validation, CI/CD integration, and professional test reporting with Allure.
+It demonstrates practical knowledge of test automation architecture, Page Object Model (POM), reusable fixtures, multi-user scenarios, cross-browser testing, API validation, CI/CD integration, and professional test reporting.
+
+---
 
 ## Project Overview
 
 ### Key Highlights
 
 - 50 functional UI test cases.
-- 10 automated REST API tests.
-- 5 functional test modules.
+- 10 automated REST API test cases.
+- 5 functional testing modules.
 - Page Object Model (POM) architecture.
 - 5 reusable Page Object classes.
 - Custom Playwright fixtures.
-- Multi-user testing.
+- Multi-user testing scenarios.
 - Cross-browser testing with Chromium, Firefox, and WebKit.
-- API testing with Playwright APIRequest.
+- REST API testing with Playwright APIRequest.
 - Parallel test execution.
 - Test tagging and filtering.
 - Retry mechanism for CI environments.
-- HTML reporting.
+- Playwright HTML reporting.
 - Allure reporting integration.
 - GitHub Actions CI/CD integration.
 
 ## Technologies & Tools
 
-- Playwright Test
-- JavaScript
-- Node.js
-- REST API Testing
-- JSON
-- Page Object Model (POM)
-- Custom Fixtures
-- Allure Reports
-- Git & GitHub
-- GitHub Actions
-- JSONPlaceholder API
+| Category | Technologies |
+|---|---|
+| Automation Framework | Playwright Test |
+| Programming Language | JavaScript |
+| Runtime Environment | Node.js |
+| UI Testing | Functional & End-to-End Testing |
+| API Testing | REST API, JSON |
+| Design Pattern | Page Object Model (POM) |
+| Test Architecture | Custom Fixtures |
+| Browsers | Chromium, Firefox, WebKit |
+| Reporting | HTML Reporter, Allure |
+| Version Control | Git, GitHub |
+| CI/CD | GitHub Actions |
 
 ## Project Structure
 
@@ -88,6 +92,8 @@ SauceDemo_Playwright_Automation/
 
 ### 1. Functional UI Testing
 
+The UI automation suite covers five major functional modules.
+
 | Module | Test Cases |
 |---|---:|
 | Login | 10 |
@@ -95,11 +101,11 @@ SauceDemo_Playwright_Automation/
 | Shopping Cart | 10 |
 | Checkout | 10 |
 | Navigation | 10 |
-| **Total Functional Tests** | **50** |
+| **Total** | **50** |
 
-### 2. API Testing
+### 2. REST API Testing
 
-Automated REST API tests using Playwright's APIRequest fixture and JSONPlaceholder.
+Automated API tests using Playwright's APIRequest fixture and JSONPlaceholder.
 
 | Test ID | Method | Endpoint | Description |
 |---|---|---|---|
@@ -116,17 +122,18 @@ Automated REST API tests using Playwright's APIRequest fixture and JSONPlacehold
 
 **API Base URL:** `https://jsonplaceholder.typicode.com`
 
-### 3. Additional Automation Tests
+### 3. Additional Automation Scenarios
 
 - Page Object Model validation.
 - Custom fixture validation.
 - Multi-user login scenarios.
-- Playwright example tests.
-- Cross-browser execution.
+- Reusable test setup and teardown.
+- Cross-browser test execution.
+- Test selection and filtering.
 
 ## Test Evidence & Screenshots
 
-The project includes visual evidence captured automatically during successful Playwright test execution for all five functional testing modules.
+The repository includes visual evidence for the five main functional testing modules.
 
 ### 1. Login
 
@@ -158,23 +165,25 @@ The project includes visual evidence captured automatically during successful Pl
 
 ![Navigation Menu](Test-Execution/Evidence/Navigation/navigation-menu.png)
 
-These screenshots provide visual evidence of successful execution and complement the detailed test execution reports.
+These screenshots complement the test execution documentation and provide visual context for the tested application workflows.
 
 ## Advanced Playwright Features
 
 ### Page Object Model (POM)
 
-Five reusable page classes encapsulate locators and user interactions:
+The project uses five reusable Page Object classes to separate page interactions and locators from test logic:
 
-- LoginPage
-- ProductsPage
-- CartPage
-- CheckoutPage
-- NavigationPage
+- `LoginPage`
+- `ProductsPage`
+- `CartPage`
+- `CheckoutPage`
+- `NavigationPage`
+
+This architecture improves maintainability, reusability, and test organization.
 
 ### Custom Fixtures
 
-Reusable fixtures designed to simplify test setup and execution:
+Custom fixtures provide reusable test setup and simplify test execution:
 
 - `loginPage`
 - `loggedInPage`
@@ -183,7 +192,7 @@ Reusable fixtures designed to simplify test setup and execution:
 
 ### Multi-User Testing
 
-Test execution with different SauceDemo accounts:
+The project includes scenarios using different SauceDemo accounts:
 
 - `standard_user`
 - `locked_out_user`
@@ -192,30 +201,32 @@ Test execution with different SauceDemo accounts:
 
 ### Cross-Browser Testing
 
-The project is configured with multiple Playwright browser projects:
+The project is configured to execute tests across:
 
 - Chromium
 - Firefox
 - WebKit
 
-Additional projects cover different SauceDemo user accounts and API testing.
+Additional Playwright projects cover different user scenarios and API testing.
 
 ### Parallel Execution
 
-Tests can run simultaneously using multiple workers to improve execution efficiency.
+Playwright workers allow tests to execute concurrently, reducing overall execution time.
 
 ### Test Filtering & Retry
+
+The configuration supports:
 
 - Smoke and regression test tagging.
 - Test selection using `--grep`.
 - Test exclusion using `--grep-invert`.
-- Retry configuration for CI environments.
+- Automatic retries in CI environments.
 
 ## Test Reporting
 
-### HTML Report
+### Playwright HTML Report
 
-Playwright HTML Reporter provides a detailed view of test execution results.
+Playwright HTML Reporter provides a detailed overview of test execution, including passed, failed, and skipped tests.
 
 Generate and open the report:
 
@@ -226,8 +237,6 @@ npx playwright show-report
 ### Allure Reporting
 
 Allure is integrated with Playwright to provide enhanced test reporting and execution analysis.
-
-Available commands:
 
 Generate the Allure report:
 
@@ -241,7 +250,7 @@ Open the generated report:
 npm run allure:open
 ```
 
-Serve the Allure results locally:
+Serve the report locally:
 
 ```bash
 npm run allure:serve
@@ -254,21 +263,33 @@ Generated Allure report directories are excluded from Git tracking through `.git
 **Execution Command:**
 
 ```bash
-npx playwright test --workers=1
+npx playwright test
 ```
+
+**Latest execution results:**
 
 | Metric | Result |
 |---|---:|
-| Passed | 448 |
+| Passed | 383 |
 | Skipped | 18 |
 | Failed | 0 |
-| Total Executions | 466 |
-| Workers | 1 |
-| Execution Time | 16.5 minutes |
+| Total Executions | 401 |
+| Execution Time | 8.4 minutes |
 
 **Execution Status: Successful – 0 Failed Tests.**
 
-The results represent the latest full configured test execution across the project.
+The results represent the latest full configured test execution across the project's Playwright projects.
+
+### Individual Test Execution Results
+
+| Test Suite | Passed | Skipped | Failed |
+|---|---:|---:|---:|
+| Chromium | 63 | 3 | 0 |
+| Firefox | 61 | 3 | 0 |
+| WebKit | 60 | 3 | 0 |
+| API | 10 | 0 | 0 |
+
+*Note: Individual project runs and the full configured execution are separate runs. Their results should not be added together.*
 
 ## How to Run the Project
 
@@ -278,7 +299,7 @@ The results represent the latest full configured test execution across the proje
 git clone https://github.com/Salmi-Adnane/saucedemo-playwright-automation.git
 ```
 
-### 2. Navigate to the project folder
+### 2. Navigate to the project directory
 
 ```bash
 cd saucedemo-playwright-automation
@@ -299,10 +320,10 @@ npx playwright install
 ### 5. Run all configured tests
 
 ```bash
-npx playwright test --workers=1
+npx playwright test
 ```
 
-### 6. Run functional UI tests on Chromium
+### 6. Run UI tests on Chromium
 
 ```bash
 npx playwright test --project=chromium
@@ -311,7 +332,7 @@ npx playwright test --project=chromium
 ### 7. Run API tests
 
 ```bash
-npx playwright test --project=api
+npm run test:api
 ```
 
 ### 8. Run UI and API tests together
@@ -345,23 +366,25 @@ GitHub Actions is configured to execute Playwright tests automatically when code
 The workflow includes:
 
 - Repository checkout.
-- Node.js setup.
+- Node.js environment setup.
 - Dependency installation.
 - Playwright browser installation.
 - Automated test execution.
 - HTML report artifact upload.
 
+This integration demonstrates the use of automated testing within a CI/CD workflow.
+
 ## Project Objectives
 
 - Develop practical QA Automation skills.
-- Apply maintainable automation architecture.
-- Automate functional and API test scenarios.
-- Practice reusable fixtures and multi-user testing.
+- Apply maintainable test automation architecture.
+- Automate functional UI and REST API scenarios.
+- Practice Page Object Model and reusable fixtures.
 - Validate application behavior across multiple browsers.
 - Improve JavaScript and Playwright knowledge.
 - Understand parallel execution and CI/CD workflows.
 - Implement professional test reporting with Allure.
-- Build a professional QA Automation portfolio.
+- Build a practical QA Automation portfolio.
 
 ## Author
 
