@@ -23,10 +23,15 @@ test.describe('Navigation Tests - Page Object Model', () => {
     await expect(navigationPage.menuButton).toBeVisible();
   });
 
-  test('TC_NAV_002 - Verify Opening Side Menu', async () => {
-    await navigationPage.openMenu();
-    await expect(navigationPage.logoutLink).toBeVisible();
+  test('TC_NAV_002 - Verify Opening Side Menu', async ({ page }) => {
+  await navigationPage.openMenu();
+  await expect(navigationPage.logoutLink).toBeVisible();
+
+  await page.screenshot({
+    path: 'Test-Execution/Evidence/Navigation/navigation-menu.png',
+    fullPage: true,
   });
+});
 
   test('TC_NAV_003 - Verify Closing Side Menu', async () => {
     await navigationPage.openMenu();

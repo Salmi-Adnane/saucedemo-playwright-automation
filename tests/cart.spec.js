@@ -25,6 +25,11 @@ test('TC_CART_001 - Verify Shopping Cart Page', async ({ page }) => {
 
   await expect(page).toHaveURL(/cart.html/);
   expect(await cartPage.isCartPageDisplayed()).toBe(true);
+
+  await page.screenshot({
+    path: 'Test-Execution/Evidence/Shopping-Cart/shopping-cart-page.png',
+    fullPage: true,
+  });
 });
 
   test('TC_CART_002 - Verify Product Name in Cart', async () => {

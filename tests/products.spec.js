@@ -16,9 +16,14 @@ test.describe('Products Tests - Page Object Model', () => {
     await loginPage.login('standard_user', 'secret_sauce');
   });
 
-  test('TC_PRODUCTS_001 - Verify Products Page', async () => {
-    expect(await productsPage.isProductsPageDisplayed()).toBe(true);
+  test('TC_PRODUCTS_001 - Verify Products Page', async ({ page }) => {
+  expect(await productsPage.isProductsPageDisplayed()).toBe(true);
+
+  await page.screenshot({
+    path: 'Test-Execution/Evidence/Products/products-page.png',
+    fullPage: true,
   });
+});
 
   test('TC_PRODUCTS_002 - Verify Products Count', async () => {
     expect(await productsPage.getProductsCount()).toBe(6);

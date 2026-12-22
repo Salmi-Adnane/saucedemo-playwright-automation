@@ -58,12 +58,17 @@ test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
   });
 
   test('TC_CHECKOUT_005 - Verify Checkout Overview Page', async ({ page }) => {
-    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
-    await checkoutPage.continueToOverview();
+  await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+  await checkoutPage.continueToOverview();
 
-    await expect(page).toHaveURL(/checkout-step-two.html/);
-    await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview');
+  await expect(page).toHaveURL(/checkout-step-two.html/);
+  await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview');
+
+  await page.screenshot({
+    path: 'Test-Execution/Evidence/Checkout/checkout-overview.png',
+    fullPage: true,
   });
+});
 
   test('TC_CHECKOUT_006 - Verify Product Details in Overview', async () => {
     await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');

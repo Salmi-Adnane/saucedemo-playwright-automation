@@ -124,6 +124,37 @@ Automated REST API tests using Playwright's APIRequest fixture and JSONPlacehold
 - Playwright example tests.
 - Cross-browser execution.
 
+## Test Evidence & Screenshots
+
+The project includes visual evidence captured automatically during successful Playwright test execution for all five functional testing modules.
+
+### 1. Login
+**Test Case:** TC_LOGIN_001 – Valid Login
+
+![Login Success](Test-Execution/Evidence/Login/login-success.png)
+
+### 2. Products
+**Test Case:** TC_PRODUCTS_001 – Verify Products Page
+
+![Products Page](Test-Execution/Evidence/Products/products-page.png)
+
+### 3. Shopping Cart
+**Test Case:** TC_CART_001 – Verify Shopping Cart Page
+
+![Shopping Cart](Test-Execution/Evidence/Shopping-Cart/shopping-cart-page.png)
+
+### 4. Checkout
+**Test Case:** TC_CHECKOUT_005 – Verify Checkout Overview Page
+
+![Checkout Overview](Test-Execution/Evidence/Checkout/checkout-overview.png)
+
+### 5. Navigation
+**Test Case:** TC_NAV_002 – Verify Opening Side Menu
+
+![Navigation Menu](Test-Execution/Evidence/Navigation/navigation-menu.png)
+
+These screenshots provide visual evidence of successful execution and complement the detailed test execution reports.
+
 ## Advanced Playwright Features
 
 ### Page Object Model (POM)
