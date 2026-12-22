@@ -129,26 +129,31 @@ Automated REST API tests using Playwright's APIRequest fixture and JSONPlacehold
 The project includes visual evidence captured automatically during successful Playwright test execution for all five functional testing modules.
 
 ### 1. Login
+
 **Test Case:** TC_LOGIN_001 – Valid Login
 
 ![Login Success](Test-Execution/Evidence/Login/login-success.png)
 
 ### 2. Products
+
 **Test Case:** TC_PRODUCTS_001 – Verify Products Page
 
 ![Products Page](Test-Execution/Evidence/Products/products-page.png)
 
 ### 3. Shopping Cart
+
 **Test Case:** TC_CART_001 – Verify Shopping Cart Page
 
 ![Shopping Cart](Test-Execution/Evidence/Shopping-Cart/shopping-cart-page.png)
 
 ### 4. Checkout
+
 **Test Case:** TC_CHECKOUT_005 – Verify Checkout Overview Page
 
 ![Checkout Overview](Test-Execution/Evidence/Checkout/checkout-overview.png)
 
 ### 5. Navigation
+
 **Test Case:** TC_NAV_002 – Verify Opening Side Menu
 
 ![Navigation Menu](Test-Execution/Evidence/Navigation/navigation-menu.png)
@@ -254,12 +259,12 @@ npx playwright test --workers=1
 
 | Metric | Result |
 |---|---:|
-| Passed | 446 |
+| Passed | 448 |
 | Skipped | 18 |
 | Failed | 0 |
-| Total Executions | 464 |
+| Total Executions | 466 |
 | Workers | 1 |
-| Execution Time | 15.1 minutes |
+| Execution Time | 16.5 minutes |
 
 **Execution Status: Successful – 0 Failed Tests.**
 
