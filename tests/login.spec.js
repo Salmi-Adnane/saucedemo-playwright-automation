@@ -1,27 +1,30 @@
 
 const { test, expect } = require('@playwright/test');
+const { feature, story } = require('allure-js-commons');
 const LoginPage = require('../pages/LoginPage');
 
 test.describe('Login Tests - Page Object Model', () => {
-
   let loginPage;
 
   test.beforeEach(async ({ page }) => {
+    await feature('Authentication');
+    await story('Login');
+
     loginPage = new LoginPage(page);
     await loginPage.navigate();
   });
 
   test('TC_LOGIN_001 - Valid Login', async ({ page }) => {
-  await loginPage.login('standard_user', 'secret_sauce');
+    await loginPage.login('standard_user', 'secret_sauce');
 
-  await expect(page).toHaveURL(/inventory.html/);
-  await expect(page.locator('.title')).toHaveText('Products');
+    await expect(page).toHaveURL(/inventory.html/);
+    await expect(page.locator('.title')).toHaveText('Products');
 
-  await page.screenshot({
-    path: 'Test-Execution/Evidence/Login/login-success.png',
-    fullPage: true,
+    await page.screenshot({
+      path: 'Test-Execution/Evidence/Login/login-success.png',
+      fullPage: true,
+    });
   });
-});
 
   test('TC_LOGIN_002 - Locked Out User', async () => {
     await loginPage.login('locked_out_user', 'secret_sauce');
@@ -85,5 +88,4 @@ test.describe('Login Tests - Page Object Model', () => {
     await expect(loginPage.errorMessage)
       .toContainText('Username and password do not match');
   });
-
 });
