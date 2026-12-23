@@ -4,7 +4,7 @@ An end-to-end QA Automation portfolio project built with **Playwright Test**, **
 
 This project combines automated functional UI testing and REST API testing to validate key e-commerce workflows using the [SauceDemo](https://www.saucedemo.com/) application and [JSONPlaceholder](https://jsonplaceholder.typicode.com/) API.
 
-It demonstrates practical knowledge of test automation architecture, Page Object Model (POM), reusable fixtures, multi-user scenarios, cross-browser testing, API validation, CI/CD integration, and professional test reporting.
+It demonstrates practical knowledge of test automation architecture, Page Object Model (POM), reusable fixtures, multi-user scenarios, cross-browser testing, API validation, code quality checks, CI/CD integration, and professional test reporting.
 
 ---
 
@@ -24,6 +24,7 @@ It demonstrates practical knowledge of test automation architecture, Page Object
 - Parallel test execution.
 - Test tagging and filtering.
 - Retry mechanism for CI environments.
+- ESLint code quality checks.
 - Playwright HTML reporting.
 - Allure reporting integration.
 - GitHub Actions CI/CD integration.
@@ -39,6 +40,7 @@ It demonstrates practical knowledge of test automation architecture, Page Object
 | API Testing | REST API, JSON |
 | Design Pattern | Page Object Model (POM) |
 | Test Architecture | Custom Fixtures |
+| Code Quality | ESLint |
 | Browsers | Chromium, Firefox, WebKit |
 | Reporting | HTML Reporter, Allure |
 | Version Control | Git, GitHub |
@@ -82,6 +84,7 @@ SauceDemo_Playwright_Automation/
 ├── Test-Cases/
 ├── Test-Execution/
 │
+├── eslint.config.js
 ├── playwright.config.js
 ├── package.json
 ├── package-lock.json
@@ -130,6 +133,18 @@ Automated API tests using Playwright's APIRequest fixture and JSONPlaceholder.
 - Reusable test setup and teardown.
 - Cross-browser test execution.
 - Test selection and filtering.
+
+### 4. Test Coverage & Quality Metrics
+
+The project demonstrates test coverage through:
+
+- Functional coverage of five main application modules.
+- REST API endpoint and response validation.
+- Multiple user account scenarios.
+- Cross-browser test execution.
+- Automated execution results and reporting.
+
+**Code Coverage:** A code coverage percentage has not yet been measured. The project currently focuses on functional test coverage and execution quality metrics.
 
 ## Test Evidence & Screenshots
 
@@ -222,6 +237,23 @@ The configuration supports:
 - Test exclusion using `--grep-invert`.
 - Automatic retries in CI environments.
 
+### Code Quality with ESLint
+
+ESLint is integrated into the project to identify potential code quality issues and enforce consistent coding standards.
+
+The configuration includes:
+
+- Unused variable warnings.
+- Undefined variable detection.
+- Consistent semicolon usage.
+- Single-quote conventions.
+
+Run ESLint locally:
+
+```bash
+npm run lint
+```
+
 ## Test Reporting
 
 ### Playwright HTML Report
@@ -266,21 +298,23 @@ Generated Allure report directories are excluded from Git tracking through `.git
 npx playwright test
 ```
 
-**Latest execution results:**
+**Latest full execution results:**
 
 | Metric | Result |
 |---|---:|
-| Passed | 383 |
+| Passed | 387 |
 | Skipped | 18 |
 | Failed | 0 |
-| Total Executions | 401 |
-| Execution Time | 8.4 minutes |
+| **Total Executions** | **405** |
+| Execution Time | 7.2 minutes |
 
 **Execution Status: Successful – 0 Failed Tests.**
 
 The results represent the latest full configured test execution across the project's Playwright projects.
 
 ### Individual Test Execution Results
+
+The following results come from separate individual project runs.
 
 | Test Suite | Passed | Skipped | Failed |
 |---|---:|---:|---:|
@@ -289,7 +323,7 @@ The results represent the latest full configured test execution across the proje
 | WebKit | 60 | 3 | 0 |
 | API | 10 | 0 | 0 |
 
-*Note: Individual project runs and the full configured execution are separate runs. Their results should not be added together.*
+*Note: Individual project runs and the latest full configured execution are separate runs. Their results should not be added together.*
 
 ## How to Run the Project
 
@@ -341,19 +375,25 @@ npm run test:api
 npx playwright test --project=api --project=chromium --workers=4
 ```
 
-### 9. Open the HTML report
+### 9. Run ESLint
+
+```bash
+npm run lint
+```
+
+### 10. Open the HTML report
 
 ```bash
 npx playwright show-report
 ```
 
-### 10. Generate the Allure report
+### 11. Generate the Allure report
 
 ```bash
 npm run allure:generate
 ```
 
-### 11. Open the Allure report
+### 12. Open the Allure report
 
 ```bash
 npm run allure:open
@@ -361,18 +401,19 @@ npm run allure:open
 
 ## Continuous Integration (CI/CD)
 
-GitHub Actions is configured to execute Playwright tests automatically when code is pushed or pull requests are created.
+GitHub Actions is configured to execute automated quality checks and Playwright tests automatically when code is pushed or pull requests are created.
 
 The workflow includes:
 
 - Repository checkout.
 - Node.js environment setup.
-- Dependency installation.
+- Dependency installation using `npm ci`.
+- ESLint code quality checks using `npm run lint`.
 - Playwright browser installation.
-- Automated test execution.
+- Automated Playwright test execution.
 - HTML report artifact upload.
 
-This integration demonstrates the use of automated testing within a CI/CD workflow.
+This integration demonstrates the use of automated testing and code quality validation within a CI/CD workflow.
 
 ## Project Objectives
 
@@ -383,6 +424,7 @@ This integration demonstrates the use of automated testing within a CI/CD workfl
 - Validate application behavior across multiple browsers.
 - Improve JavaScript and Playwright knowledge.
 - Understand parallel execution and CI/CD workflows.
+- Apply static code analysis with ESLint.
 - Implement professional test reporting with Allure.
 - Build a practical QA Automation portfolio.
 
