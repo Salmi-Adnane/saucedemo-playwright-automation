@@ -1,14 +1,16 @@
-
 const { test, expect } = require('@playwright/test');
+const { feature, story } = require('allure-js-commons');
 const LoginPage = require('../pages/LoginPage');
 const ProductsPage = require('../pages/ProductsPage');
 
 test.describe('Products Tests - Page Object Model', () => {
-
   let loginPage;
   let productsPage;
 
   test.beforeEach(async ({ page }) => {
+    await feature('Product Management');
+    await story('Products');
+
     loginPage = new LoginPage(page);
     productsPage = new ProductsPage(page);
 
@@ -17,13 +19,13 @@ test.describe('Products Tests - Page Object Model', () => {
   });
 
   test('TC_PRODUCTS_001 - Verify Products Page', async ({ page }) => {
-  expect(await productsPage.isProductsPageDisplayed()).toBe(true);
+    expect(await productsPage.isProductsPageDisplayed()).toBe(true);
 
-  await page.screenshot({
-    path: 'Test-Execution/Evidence/Products/products-page.png',
-    fullPage: true,
+    await page.screenshot({
+      path: 'Test-Execution/Evidence/Products/products-page.png',
+      fullPage: true,
+    });
   });
-});
 
   test('TC_PRODUCTS_002 - Verify Products Count', async () => {
     expect(await productsPage.getProductsCount()).toBe(6);
@@ -111,5 +113,4 @@ test.describe('Products Tests - Page Object Model', () => {
     await expect(productsPage.productDetailsName)
       .toHaveText('Sauce Labs Backpack');
   });
-
 });
