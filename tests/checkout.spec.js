@@ -1,5 +1,6 @@
 
 const { test, expect } = require('@playwright/test');
+const { feature, story } = require('allure-js-commons');
 
 const LoginPage = require('../pages/LoginPage');
 const ProductsPage = require('../pages/ProductsPage');
@@ -17,6 +18,9 @@ test.describe('Checkout Tests - Page Object Model', () => {
     productsPage = new ProductsPage(page);
     cartPage = new CartPage(page);
     checkoutPage = new CheckoutPage(page);
+
+    await feature('Checkout');
+    await story('Order Processing');
 
     await loginPage.navigate();
     await loginPage.login('standard_user', 'secret_sauce');
@@ -40,14 +44,14 @@ test.describe('Checkout Tests - Page Object Model', () => {
       .toContainText('First Name is required');
   });
 
-test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
-  await checkoutPage.fillCustomerInformation('Adnane', '', '90000');
+  test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
+    await checkoutPage.fillCustomerInformation('Adnane', '', '90000');
 
-  await checkoutPage.continueButton.click();
+    await checkoutPage.continueButton.click();
 
-  await expect(checkoutPage.errorMessage)
-    .toContainText('Last Name is required');
-});
+    await expect(checkoutPage.errorMessage)
+      .toContainText('Last Name is required');
+  });
 
   test('TC_CHECKOUT_004 - Verify Postal Code Validation', async () => {
     await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '');
@@ -58,17 +62,17 @@ test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
   });
 
   test('TC_CHECKOUT_005 - Verify Checkout Overview Page', async ({ page }) => {
-  await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
-  await checkoutPage.continueToOverview();
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-  await expect(page).toHaveURL(/checkout-step-two.html/);
-  await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview');
+    await expect(page).toHaveURL(/checkout-step-two.html/);
+    await expect(checkoutPage.pageTitle).toHaveText('Checkout: Overview');
 
-  await page.screenshot({
-    path: 'Test-Execution/Evidence/Checkout/checkout-overview.png',
-    fullPage: true,
+    await page.screenshot({
+      path: 'Test-Execution/Evidence/Checkout/checkout-overview.png',
+      fullPage: true,
+    });
   });
-});
 
   test('TC_CHECKOUT_006 - Verify Product Details in Overview', async () => {
     await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
@@ -91,19 +95,17 @@ test('TC_CHECKOUT_003 - Verify Last Name Validation', async () => {
     expect(await checkoutPage.getItemTotal()).toBe('Item total: $29.99');
   });
 
-  
+  test('TC_CHECKOUT_008 - Verify Cancel Checkout Navigation', async ({ page }) => {
+    await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
+    await checkoutPage.continueToOverview();
 
-test('TC_CHECKOUT_008 - Verify Cancel Checkout Navigation', async ({ page }) => {
-  await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
-  await checkoutPage.continueToOverview();
+    await checkoutPage.cancelCheckout();
 
-  await checkoutPage.cancelCheckout();
-
-  await expect(page).toHaveURL(/(inventory|cart)\.html/);
-  await expect(page.locator('.title')).toHaveText(
-    /^(Products|Your Cart)$/
-  );
-});
+    await expect(page).toHaveURL(/(inventory|cart)\.html/);
+    await expect(page.locator('.title')).toHaveText(
+      /^(Products|Your Cart)$/
+    );
+  });
 
   test('TC_CHECKOUT_009 - Verify Finish Button Visibility', async () => {
     await checkoutPage.fillCustomerInformation('Adnane', 'Salmi', '90000');
