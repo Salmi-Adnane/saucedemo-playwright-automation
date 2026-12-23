@@ -29,7 +29,7 @@ class NavigationPage {
         state: 'visible',
         timeout: 5000,
       });
-    } catch (error) {
+    } catch {
       // Retry only if the menu did not open
       await this.menuButton.waitFor({ state: 'visible' });
       await this.menuButton.click();
