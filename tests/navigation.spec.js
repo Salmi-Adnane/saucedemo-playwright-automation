@@ -1,5 +1,6 @@
 
 const { test, expect } = require('@playwright/test');
+const { feature, story } = require('allure-js-commons');
 
 const LoginPage = require('../pages/LoginPage');
 const ProductsPage = require('../pages/ProductsPage');
@@ -15,6 +16,9 @@ test.describe('Navigation Tests - Page Object Model', () => {
     productsPage = new ProductsPage(page);
     navigationPage = new NavigationPage(page);
 
+    await feature('Navigation');
+    await story('Menu Navigation');
+
     await loginPage.navigate();
     await loginPage.login('standard_user', 'secret_sauce');
   });
@@ -24,14 +28,14 @@ test.describe('Navigation Tests - Page Object Model', () => {
   });
 
   test('TC_NAV_002 - Verify Opening Side Menu', async ({ page }) => {
-  await navigationPage.openMenu();
-  await expect(navigationPage.logoutLink).toBeVisible();
+    await navigationPage.openMenu();
+    await expect(navigationPage.logoutLink).toBeVisible();
 
-  await page.screenshot({
-    path: 'Test-Execution/Evidence/Navigation/navigation-menu.png',
-    fullPage: true,
+    await page.screenshot({
+      path: 'Test-Execution/Evidence/Navigation/navigation-menu.png',
+      fullPage: true,
+    });
   });
-});
 
   test('TC_NAV_003 - Verify Closing Side Menu', async () => {
     await navigationPage.openMenu();
