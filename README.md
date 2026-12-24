@@ -21,8 +21,8 @@ It demonstrates practical knowledge of test automation architecture, Page Object
 - Multi-user testing scenarios.
 - Cross-browser testing with Chromium, Firefox, and WebKit.
 - REST API testing with Playwright APIRequest.
-- Parallel test execution.
-- Test tagging and filtering.
+- Configurable parallel test execution.
+- Test filtering and selection.
 - Retry mechanism for CI environments.
 - ESLint code quality checks.
 - Playwright HTML reporting.
@@ -226,13 +226,13 @@ Additional Playwright projects cover different user scenarios and API testing.
 
 ### Parallel Execution
 
-Playwright workers allow tests to execute concurrently, reducing overall execution time.
+Playwright workers allow tests to execute concurrently, with configurable worker settings for different execution environments.
 
 ### Test Filtering & Retry
 
 The configuration supports:
 
-- Smoke and regression test tagging.
+- Smoke and regression test selection.
 - Test selection using `--grep`.
 - Test exclusion using `--grep-invert`.
 - Automatic retries in CI environments.
@@ -295,35 +295,37 @@ Generated Allure report directories are excluded from Git tracking through `.git
 **Execution Command:**
 
 ```bash
-npx playwright test
+npx playwright test --workers=1
 ```
 
 **Latest full execution results:**
 
 | Metric | Result |
 |---|---:|
-| Passed | 387 |
+| Passed | 388 |
 | Skipped | 18 |
 | Failed | 0 |
-| **Total Executions** | **405** |
-| Execution Time | 7.2 minutes |
+| **Total Executions** | **406** |
+| Execution Time | 14.3 minutes |
 
 **Execution Status: Successful – 0 Failed Tests.**
 
-The results represent the latest full configured test execution across the project's Playwright projects.
+### Allure Report Results
 
-### Individual Test Execution Results
+The final Allure report was generated successfully and verified against the latest test execution.
 
-The following results come from separate individual project runs.
+| Allure Status | Count |
+|---|---:|
+| Passed | 388 |
+| Skipped | 18 |
+| Failed | 0 |
+| Broken | 0 |
+| Unknown | 0 |
+| **Total** | **406** |
 
-| Test Suite | Passed | Skipped | Failed |
-|---|---:|---:|---:|
-| Chromium | 63 | 3 | 0 |
-| Firefox | 61 | 3 | 0 |
-| WebKit | 60 | 3 | 0 |
-| API | 10 | 0 | 0 |
+All executed tests passed successfully, with no failed or broken test results.
 
-*Note: Individual project runs and the latest full configured execution are separate runs. Their results should not be added together.*
+*Note: The 18 skipped tests are reported separately and are not counted as passed tests.*
 
 ## How to Run the Project
 

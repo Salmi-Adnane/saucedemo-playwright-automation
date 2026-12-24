@@ -29,10 +29,8 @@ const test = base.extend({
     const menuButton = page.locator('#react-burger-menu-btn');
     const logoutLink = page.locator('[data-test="logout-sidebar-link"]');
 
-    await menuButton.waitFor({ state: 'visible' });
     await menuButton.click();
-
-    await logoutLink.waitFor({ state: 'visible' });
+    await expect(logoutLink).toBeVisible();
     await logoutLink.click();
 
     await page.waitForURL('https://www.saucedemo.com/');
